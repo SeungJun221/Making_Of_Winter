@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace MakingOfWinter
 {
@@ -30,8 +31,8 @@ namespace MakingOfWinter
         {
             if(!isActiveAndEnabled)
                 return;
-            var seconds = director != null ? (float)director.time : 0;
-            SampleSnow(seconds);
+            double seconds = director != null ? director.time : 0;
+            SampleSnow((float)seconds);
             if (map != lastMap)
             {
                 HideReplacedGeometry(map);
@@ -40,7 +41,19 @@ namespace MakingOfWinter
             if (lift == null || cableLoop == null || cableLoop.Length < 3)
                 return;
             course ??= new ChairCourse(lift,cableLoop);
-            course.Sample(seconds * liftSpeed);
+            course.Sample((float)(LiftTimeAt(seconds) * liftSpeed));
+        }
+
+        public double LiftTimeAt(double timelineTime)
+        {
+            double liftTime = timelineTime;
+            if (director != null && director.playableAsset is TimelineAsset timeline && timeline.markerTrack != null)
+            {
+                foreach (var marker in timeline.markerTrack.GetMarkers())
+                    if (marker is SkiLiftTimeJump jump && jump.time <= timelineTime)
+                        liftTime += Mathf.Max(0, jump.elapsedSeconds);
+            }
+            return liftTime;
         }
 
         public Vector3 ChairPosition(int index) => course.Position(index);
@@ -148,7 +161,7 @@ namespace MakingOfWinter
                 public Vector3 rest;
                 public Quaternion rotation;
                 public float distance;
-                public float tangent;
+                public float frontHeading;
             }
 
             public ChairCourse(Transform lift,Vector3[] cable)
@@ -161,16 +174,24 @@ namespace MakingOfWinter
                 chairs = lift.Cast<Transform>().Where(node => node.name.StartsWith("SkiBG_Chair_", StringComparison.Ordinal))
                     .Select(node =>
                     {
-                        var hanger = node.GetComponentsInChildren<Renderer>(true).First(r => r.name == "SkiBG_Chair_HangerShape");
+                        var renderers = node.GetComponentsInChildren<Renderer>(true);
+                        var hanger = renderers.First(r => r.name == "SkiBG_Chair_HangerShape");
+                        var seat = renderers.First(r => r.name == "SkiBG_Chair_SeatShape");
+                        var back = renderers.First(r => r.name == "SkiBG_Chair_BackShape");
                         var bounds = hanger.bounds;
                         var point = lift.InverseTransformPoint(new Vector3(bounds.center.x,bounds.max.y-.07f,bounds.center.z));
-                        return new Chair { transform=node, anchor=point, rest=node.localPosition, rotation=node.localRotation };
+                        var front = lift.InverseTransformPoint(seat.bounds.center) -
+                            lift.InverseTransformPoint(back.bounds.center);
+                        return new Chair
+                        {
+                            transform = node,
+                            anchor = point,
+                            rest = node.localPosition,
+                            rotation = node.localRotation,
+                            distance = ClosestDistance(point),
+                            frontHeading = Yaw(front),
+                        };
                     }).ToArray();
-                foreach (var chair in chairs)
-                {
-                    chair.distance = ClosestDistance(chair.anchor);
-                    chair.tangent = Heading(chair.distance);
-                }
             }
 
             private float ClosestDistance(Vector3 anchor)
@@ -201,11 +222,10 @@ namespace MakingOfWinter
                 return Vector3.Lerp(rail[index-1],rail[index],Mathf.InverseLerp(distances[index-1],distances[index],distance));
             }
 
-            private float Heading(float distance)
-            {
-                var tangent = At(distance+.8f)-At(distance-.8f);
-                return Mathf.Atan2(tangent.x,tangent.z)*Mathf.Rad2Deg;
-            }
+            private static float Yaw(Vector3 direction) =>
+                Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+
+            private float Heading(float distance) => Yaw(At(distance + .8f) - At(distance - .8f));
 
             public void Sample(float offset)
             {
@@ -213,7 +233,7 @@ namespace MakingOfWinter
                 foreach (var chair in chairs)
                 {
                     var phase = chair.distance+offset;
-                    var rotation = Quaternion.Euler(0,Mathf.DeltaAngle(chair.tangent, Heading(phase)),0);
+                    var rotation = Quaternion.Euler(0, Mathf.DeltaAngle(chair.frontHeading, Heading(phase)), 0);
                     chair.transform.SetLocalPositionAndRotation(At(phase) + rotation*(chair.rest-chair.anchor), rotation*chair.rotation);
                 }
             }

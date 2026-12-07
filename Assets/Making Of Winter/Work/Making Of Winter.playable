@@ -598,7 +598,25 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -625,7 +643,25 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -1797,6 +1833,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
+--- !u!114 &-8325269273702048209
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - After the snow angel
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 51.125
+  elapsedSeconds: 5
 --- !u!114 &-8321225470773787130
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2217,6 +2267,34 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &-8251233830925243795
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Snowball hits the snowman
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 34.875
+  elapsedSeconds: 3
+--- !u!114 &-8169549364195058875
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Straightening the camera
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 44.083333333333336
+  elapsedSeconds: 4
 --- !u!114 &-8144481506972236483
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2287,6 +2365,20 @@ MonoBehaviour:
     - time: 0
       position: {x: 4.15, y: 0, z: -12.2}
       euler: {x: 0, y: 0, z: 0}
+--- !u!114 &-7879328200468924147
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Finished snowman
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 48.125
+  elapsedSeconds: 12
 --- !u!114 &-7796925441281800348
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4377,6 +4469,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
+--- !u!114 &-6620602733974048957
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Rolling the snowball
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 4.083333333333334
+  elapsedSeconds: 9
 --- !u!114 &-6167511523412376010
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -7580,6 +7686,34 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
+--- !u!114 &-5073225300324289606
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Repairing the snowman
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 41.958333333333336
+  elapsedSeconds: 7
+--- !u!114 &-5072753005129030195
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Stacking the snowman
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 10.25
+  elapsedSeconds: 14
 --- !u!114 &-5038534331535759252
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -7915,7 +8049,25 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -7942,7 +8094,25 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -8135,6 +8305,20 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &-4603343863842154483
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Running back past the camera
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 26.875
+  elapsedSeconds: 4
 --- !u!114 &-4564219297060379446
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -11597,6 +11781,20 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
+--- !u!114 &-2439143230964366184
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Adorabeezle arrives
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 14.583333333333334
+  elapsedSeconds: 6
 --- !u!114 &-2363646264404898650
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -11648,6 +11846,20 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &-2157889079292575209
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Snowballs cross the frame
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 30.458333333333332
+  elapsedSeconds: 3.5
 --- !u!114 &-2132769779049517579
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -12230,6 +12442,20 @@ MonoBehaviour:
   m_Clips: []
   m_Markers:
     m_Objects: []
+--- !u!114 &-1154812500341958145
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Starting the chase
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 24.75
+  elapsedSeconds: 5
 --- !u!114 &-1140711064055036199
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13104,6 +13330,20 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
+--- !u!114 &-396516657575899826
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - First snowball throw
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 20.541666666666668
+  elapsedSeconds: 4
 --- !u!114 &-362871561295232320
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13237,6 +13477,20 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
+--- !u!114 &-196933395936108828
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Camera placement
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 2.0416666666666665
+  elapsedSeconds: 3
 --- !u!114 &-123373293938138072
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13309,7 +13563,7 @@ MonoBehaviour:
     m_Framerate: 24
     m_ScenePreview: 1
   m_DurationMode: 1
-  m_MarkerTrack: {fileID: 0}
+  m_MarkerTrack: {fileID: 5230104849283299995}
 --- !u!114 &144364998948761112
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13409,6 +13663,20 @@ MonoBehaviour:
     - time: 2.125
       position: {x: 5.65, y: 0, z: 38.65}
       euler: {x: 0, y: 90, z: 0}
+--- !u!114 &512198771793219296
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Shaping the snowman
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 16.416666666666668
+  elapsedSeconds: 9
 --- !u!114 &526745808649961133
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14181,6 +14449,20 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
+--- !u!114 &1238097443351366497
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Gathering snow
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 7.25
+  elapsedSeconds: 12
 --- !u!114 &1292243658921452858
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -15906,6 +16188,20 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
+--- !u!114 &4081948256141132182
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Snowman head falls
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 36.708333333333336
+  elapsedSeconds: 1.25
 --- !u!114 &4093139551747783231
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -15978,6 +16274,20 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &4560525637869995659
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Changing sides
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 18.541666666666668
+  elapsedSeconds: 10
 --- !u!114 &4704028713656817306
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16104,6 +16414,48 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &5230104849283299995
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a16748d9461eae46a725db9776d5390, type: 3}
+  m_Name: Markers
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.MarkerTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects:
+    - {fileID: -196933395936108828}
+    - {fileID: -6620602733974048957}
+    - {fileID: 1238097443351366497}
+    - {fileID: -5072753005129030195}
+    - {fileID: -2439143230964366184}
+    - {fileID: 512198771793219296}
+    - {fileID: 4560525637869995659}
+    - {fileID: -396516657575899826}
+    - {fileID: -1154812500341958145}
+    - {fileID: -4603343863842154483}
+    - {fileID: -2157889079292575209}
+    - {fileID: -8251233830925243795}
+    - {fileID: 4081948256141132182}
+    - {fileID: -5073225300324289606}
+    - {fileID: -8169549364195058875}
+    - {fileID: -7879328200468924147}
+    - {fileID: -8325269273702048209}
+    - {fileID: 7836215285364471829}
+    - {fileID: 5696914116052722563}
 --- !u!114 &5232419692479895902
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16448,6 +16800,20 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &5696914116052722563
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Covering the camera
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 57.125
+  elapsedSeconds: 4
 --- !u!114 &5723488787495269651
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18953,6 +19319,20 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &7836215285364471829
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8098c600d2d41594d97eac92a20ba479, type: 3}
+  m_Name: Lift - Walking together
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.SkiLiftTimeJump
+  m_Time: 54.125
+  elapsedSeconds: 6
 --- !u!114 &7885857169237555611
 MonoBehaviour:
   m_ObjectHideFlags: 1
