@@ -1,4 +1,4 @@
-# Making Of Winter
+# Making_Of_Winter
 
 캐릭터 동작, 카메라 편집, 눈 효과, 스키 리프트, 효과음이 포함되어 있습니다.
 
