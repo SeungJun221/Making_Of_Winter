@@ -12,7 +12,7 @@ namespace MakingOfWinter.Editor
             var changed = DrawDefaultInspector();
             if (playback.fallbackMap == null || Application.isPlaying)
                 return;
-            if (GUILayout.Button("Show Ski Resort Only"))
+            if (GUILayout.Button(playback.editableCast != null ? "Show Both Characters" : "Show Ski Resort Only"))
             {
                 Undo.RecordObject(playback,"Change Maya scene preview");
                 playback.editorPreview = null;

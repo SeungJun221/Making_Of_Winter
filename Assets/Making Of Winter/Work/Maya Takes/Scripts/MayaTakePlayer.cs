@@ -4,6 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Playables;
 using Object = UnityEngine.Object;
 
 namespace MakingOfWinter
@@ -16,6 +17,9 @@ namespace MakingOfWinter
         public int editorPreviewFrame;
         public bool keepFallbackInGaps;
         public WinterEnvironmentMotion environment;
+        public bool independentMap;
+        public WinterEditableCast editableCast;
+        public bool controlsEditorModels;
 
         private struct Surface
         {
@@ -23,6 +27,7 @@ namespace MakingOfWinter
             public MeshRenderer renderer;
             public Vector3[] vertices;
             public Vector3[] normals;
+            public int vertexCount;
             public bool excludeFromRender;
         }
 
@@ -34,8 +39,19 @@ namespace MakingOfWinter
         private byte[] sampleBytes;
         private Surface[] surfaces;
         private GameObject visibleTake;
+        private PlayableGraph previewGraph;
+        private bool previewingTimeline;
         private int lastFrame = -1;
         private readonly Dictionary<string, (Transform transform, Vector3 position, Quaternion rotation)> placed = new();
+        private readonly List<CastTarget> castTargets = new();
+
+        private sealed class CastTarget
+        {
+            public Transform node;
+            public WinterEditableCast.Actor actor;
+            public Vector3 position;
+            public Quaternion rotation;
+        }
 
         public GameObject VisibleTake => visibleTake;
 
@@ -46,23 +62,51 @@ namespace MakingOfWinter
 
         private void OnDisable()
         {
+            previewingTimeline = false;
             Clear();
+        }
+
+        private void Update()
+        {
+            if (previewingTimeline && !previewGraph.IsValid())
+                RefreshEditorPreview();
+        }
+
+        public void BeginTimelineSample(PlayableGraph graph)
+        {
+            previewGraph = graph;
+            previewingTimeline = true;
+            ShowWorkspaceModels(false);
         }
 
         public void ShowEditorPreview()
         {
             if (!Application.isPlaying && isActiveAndEnabled && editorPreview != null)
+            {
+                ShowWorkspaceModels(false);
                 Sample(editorPreview, editorPreviewFrame);
+                ApplyActorControls();
+            }
         }
 
         public void RefreshEditorPreview()
         {
+            previewingTimeline = false;
             Clear();
             if (editorPreview != null)
                 ShowEditorPreview();
             else
+            {
                 ShowGap();
+                ShowWorkspaceModels(!Application.isPlaying);
+            }
             SampleEnvironment();
+        }
+
+        public void ShowWorkspaceModels(bool visible)
+        {
+            if (controlsEditorModels && editableCast != null)
+                editableCast.ShowModels(visible);
         }
 
         public void SampleEnvironment()
@@ -76,6 +120,7 @@ namespace MakingOfWinter
         {
             if (take == null || take.layout == null || take.frameCount == 0)
                 return;
+            RestoreActorControls();
             if (take != playing || visibleTake == null)
                 Open(take);
             frame = Mathf.Clamp(frame, 0, frameOffsets.Length - 1);
@@ -100,12 +145,13 @@ namespace MakingOfWinter
                 foreach (var surface in surfaces)
                 {
                     bool visible = sample.ReadBoolean();
-                    surface.renderer.enabled = visible && !surface.excludeFromRender;
+                    if(surface.renderer != null)
+                        surface.renderer.enabled = visible && !surface.excludeFromRender;
                     if (!visible)
                         continue;
                     if (surface.excludeFromRender)
                     {
-                        stream.Position += 24 + 9 * surface.vertices.Length;
+                        stream.Position += 24 + 9 * surface.vertexCount;
                         continue;
                     }
                     var minimum = ReadVector(sample);
@@ -147,22 +193,34 @@ namespace MakingOfWinter
                 visibleTake.name = take.name;
                 visibleTake.hideFlags = HideFlags.DontSave;
                 var slots = visibleTake.GetComponentsInChildren<MayaSampleSurface>(true).OrderBy(item => item.index).ToArray();
-                surfaces = new Surface[slots.Length];
-                for (int index = 0; index < slots.Length; index++)
+                var omitted = take.hiddenMapSurfaces ?? System.Array.Empty<MayaTakeAsset.HiddenMapSurface>();
+                surfaces = new Surface[slots.Length+omitted.Length];
+                foreach (var item in omitted)
                 {
-                    if (slots[index].index != index)
+                    if(item.index<0 || item.index>=surfaces.Length || surfaces[item.index].vertexCount!=0 || item.vertexCount<1)
+                        throw new InvalidDataException($"Invalid removed map surface in {take.name}");
+                    surfaces[item.index] = new Surface { vertexCount=item.vertexCount, excludeFromRender=true };
+                }
+                foreach (var slot in slots)
+                {
+                    var index=slot.index;
+                    if (index<0 || index>=surfaces.Length || surfaces[index].vertexCount!=0)
                         throw new InvalidDataException($"Maya frame slots are out of order in {take.name}");
-                    var filter = slots[index].GetComponent<MeshFilter>();
+                    var filter = slot.GetComponent<MeshFilter>();
                     var mesh = Instantiate(filter.sharedMesh);
                     mesh.hideFlags = HideFlags.DontSave;
                     mesh.MarkDynamic();
                     filter.sharedMesh = mesh;
-                    surfaces[index] = new Surface { mesh = mesh, renderer = slots[index].GetComponent<MeshRenderer>(),
+                    surfaces[index] = new Surface { mesh = mesh, renderer = slot.GetComponent<MeshRenderer>(), vertexCount=mesh.vertexCount,
                         vertices = new Vector3[mesh.vertexCount], normals = new Vector3[mesh.vertexCount],
-                        excludeFromRender = slots[index].excludeFromRender };
+                        excludeFromRender = slot.excludeFromRender };
                 }
-                if (fallbackMap != null)
+                if (surfaces.Any(item=>item.vertexCount==0))
+                    throw new InvalidDataException($"Missing Maya frame slots in {take.name}");
+                if (fallbackMap != null && !independentMap)
                     fallbackMap.SetActive(!take.containsMap);
+                if(editableCast!=null)
+                    FindCastTargets(visibleTake.transform);
                 playing = take;
             }
             catch
@@ -196,24 +254,65 @@ namespace MakingOfWinter
             visibleTake = null;
             surfaces = null;
             placed.Clear();
+            castTargets.Clear();
+        }
+
+        private void FindCastTargets(Transform root)
+        {
+            var renderers=root.GetComponentsInChildren<MeshRenderer>(true);
+            if(renderers.Length==0)
+                return;
+            var actor = renderers.All(mesh=>mesh.name.StartsWith("Vanellope",System.StringComparison.OrdinalIgnoreCase))
+                ? editableCast.vanellope
+                : renderers.All(mesh=>mesh.name.StartsWith("Adorabeezle",System.StringComparison.OrdinalIgnoreCase))
+                    ? editableCast.adorabeezle : null;
+            if(actor!=null)
+            {
+                castTargets.Add(new CastTarget{node=root,actor=actor,position=root.localPosition,rotation=root.localRotation});
+                return;
+            }
+            foreach(Transform child in root)
+                FindCastTargets(child);
+        }
+
+        private void RestoreActorControls()
+        {
+            foreach(var target in castTargets)
+                target.node.SetLocalPositionAndRotation(target.position,target.rotation);
+        }
+
+        public void ApplyActorControls()
+        {
+            foreach(var target in castTargets)
+            {
+                target.position=target.node.localPosition;
+                target.rotation=target.node.localRotation;
+                target.actor.Apply(target.node);
+            }
         }
 
         public void ShowGap()
         {
             if (visibleTake != null)
                 Clear();
-            if (keepFallbackInGaps && fallbackMap != null && !fallbackMap.activeSelf)
+            if (!independentMap && keepFallbackInGaps && fallbackMap != null && !fallbackMap.activeSelf)
                 fallbackMap.SetActive(true);
         }
 
         public void ResetPlacement()
         {
+            RestoreActorControls();
             foreach (var state in placed.Values)
             {
                 if (state.transform != null)
                     state.transform.SetLocalPositionAndRotation(state.position, state.rotation);
             }
             placed.Clear();
+            foreach (var target in castTargets)
+            {
+                target.position = target.node.localPosition;
+                target.rotation = target.node.localRotation;
+            }
         }
 
         public void ApplyPlacement(MayaPlacement[] placements, float time)

@@ -25,6 +25,7 @@ namespace MakingOfWinter
             player = playerData as MayaTakePlayer;
             if (player == null)
                 return;
+            player.BeginTimelineSample(mixer.GetGraph());
             for (int index = 0; index < mixer.GetInputCount(); index++)
             {
                 if (mixer.GetInputWeight(index) <= 0)
@@ -37,11 +38,17 @@ namespace MakingOfWinter
                     if (clip != previous)
                         player.ResetPlacement();
                     var seconds = Mathf.Max(0, (float)input.GetTime());
+                    if (clip.reverse)
+                    {
+                        var hold=clip.reverseHoldFrames/source.framesPerSecond;
+                        seconds=Mathf.Max(0,(source.frameCount-1)/source.framesPerSecond-Mathf.Max(0,seconds-hold));
+                    }
                     int frame = Mathf.RoundToInt(seconds * source.framesPerSecond);
                     if (clip.loop && source.frameCount > 1)
                         frame %= source.frameCount - 1;
                     player.Sample(source, frame);
                     player.ApplyPlacement(clip.placements, seconds);
+                    player.ApplyActorControls();
                     player.SampleEnvironment();
                     previous = clip;
                 }
@@ -52,13 +59,19 @@ namespace MakingOfWinter
             player.SampleEnvironment();
         }
 
-        public override void OnGraphStop(Playable mixer)
+        public override void OnGraphStop(Playable mixer) => RestorePreview();
+
+        public override void OnPlayableDestroy(Playable mixer) => RestorePreview();
+
+        private void RestorePreview()
         {
             if (player != null)
             {
                 player.ResetPlacement();
                 player.RefreshEditorPreview();
+                player = null;
             }
+            previous = null;
         }
     }
 }

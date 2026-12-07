@@ -4,6 +4,7 @@ Shader "Making Of Winter/Vlog Viewfinder"
     {
         [Toggle] _Blackout ("REC over black", Float) = 0
         _CameraOffset ("Local camera offset", Float) = 0.2
+        [HideInInspector] _DirectOverlay ("Direct screen overlay", Float) = 0
     }
 
     SubShader
@@ -25,6 +26,7 @@ Shader "Making Of Winter/Vlog Viewfinder"
             CBUFFER_START(UnityPerMaterial)
                 float _Blackout;
                 float _CameraOffset;
+                float _DirectOverlay;
             CBUFFER_END
 
             struct Attributes
@@ -43,8 +45,10 @@ Shader "Making Of Winter/Vlog Viewfinder"
             {
                 Varyings output;
                 float3 cameraOS = TransformWorldToObject(GetCameraPositionWS());
-                bool recordingCamera = distance(cameraOS, float3(0.0, 0.0, -_CameraOffset)) < 0.004;
-                float2 clipXY = input.positionOS.xy * float2(2.0, 2.0 * _ProjectionParams.x);
+                bool direct = abs(_DirectOverlay) > 0.5;
+                bool recordingCamera = direct || distance(cameraOS, float3(0.0, 0.0, -_CameraOffset)) < 0.004;
+                float ySign = direct ? _DirectOverlay : _ProjectionParams.x;
+                float2 clipXY = input.positionOS.xy * float2(2.0, 2.0 * ySign);
                 output.positionCS = float4(recordingCamera ? clipXY : float2(3.0, 3.0), 0.5, 1.0);
                 output.uv = input.uv;
                 return output;

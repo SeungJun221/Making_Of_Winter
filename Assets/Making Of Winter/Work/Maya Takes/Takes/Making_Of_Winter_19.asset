@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f956a9a8817c5f7419687a98ce4228af, type: 3}
   m_Name: Making_Of_Winter_19
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakeAsset
-  layout: {fileID: 774294612153417629, guid: f5ae1e8c28fa37f448bff24e56c38f00, type: 3}
+  layout: {fileID: 2226161920051147098, guid: cd77fe90fe6f487478b0d3274f6f3f3c, type: 3}
   sampleFile: Making Of Winter/Making_Of_Winter_19.mwframes
-  containsMap: 1
+  containsMap: 0
+  hiddenMapSurfaces:
+  - index: 25
+    vertexCount: 25
   firstFrame: 0
   frameCount: 97
   framesPerSecond: 24

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -11,6 +10,8 @@ namespace MakingOfWinter
         public PlayableDirector director;
         public MeshFilter snowfall;
         public Transform lift;
+        public Vector3[] cableLoop;
+        public bool replaceForegroundSnow;
         [Min(0)] public float liftSpeed = 1.5f;
         [Range(0, 1000)] public int snowflakeCount = 760;
 
@@ -27,27 +28,30 @@ namespace MakingOfWinter
 
         public void Sample(GameObject map)
         {
+            if(!isActiveAndEnabled)
+                return;
             var seconds = director != null ? (float)director.time : 0;
             SampleSnow(seconds);
-            if (lift == null)
-                return;
             if (map != lastMap)
             {
-                HideMapLift(map);
+                HideReplacedGeometry(map);
                 lastMap = map;
             }
-            course ??= new ChairCourse(lift);
+            if (lift == null || cableLoop == null || cableLoop.Length < 3)
+                return;
+            course ??= new ChairCourse(lift,cableLoop);
             course.Sample(seconds * liftSpeed);
         }
 
         public Vector3 ChairPosition(int index) => course.Position(index);
 
-        public static void HideMapLift(GameObject map)
+        public void HideReplacedGeometry(GameObject map)
         {
             if (map == null)
                 return;
             foreach (var node in map.GetComponentsInChildren<Transform>(true))
-                if (node.name == "SkiBG_Chairlift")
+                if (node.name == "SkiBG_Chairlift" ||
+                    replaceForegroundSnow && node.name is "SkiResort_Foreground_Snow" or "SkiResort_Foreground_SnowShape")
                     node.gameObject.SetActive(false);
         }
 
@@ -130,7 +134,6 @@ namespace MakingOfWinter
 
         private sealed class ChairCourse
         {
-            private const int SamplesPerSegment = 16;
             private readonly Transform lift;
             private readonly Chair[] chairs = Array.Empty<Chair>();
             private readonly Vector3[] rail;
@@ -148,83 +151,44 @@ namespace MakingOfWinter
                 public float tangent;
             }
 
-            public ChairCourse(Transform lift)
+            public ChairCourse(Transform lift,Vector3[] cable)
             {
                 this.lift = lift;
-                var carriers = lift.Cast<Transform>().Where(node => node.name.StartsWith("SkiBG_Chair_", StringComparison.Ordinal))
+                rail=cable;
+                distances=new float[rail.Length];
+                for(var index=1;index<rail.Length;index++)
+                    distances[index]=distances[index-1]+Vector3.Distance(rail[index-1],rail[index]);
+                chairs = lift.Cast<Transform>().Where(node => node.name.StartsWith("SkiBG_Chair_", StringComparison.Ordinal))
                     .Select(node =>
                     {
-                        var landmark = node.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.name.Contains("Chair_Back"));
-                        var point = landmark != null ? lift.InverseTransformPoint(landmark.bounds.center) : node.localPosition;
+                        var hanger = node.GetComponentsInChildren<Renderer>(true).First(r => r.name == "SkiBG_Chair_HangerShape");
+                        var bounds = hanger.bounds;
+                        var point = lift.InverseTransformPoint(new Vector3(bounds.center.x,bounds.max.y-.07f,bounds.center.z));
                         return new Chair { transform=node, anchor=point, rest=node.localPosition, rotation=node.localRotation };
                     }).ToArray();
-                var up = carriers.Where(chair => !chair.transform.name.StartsWith("SkiBG_Chair__", StringComparison.Ordinal))
-                    .OrderByDescending(chair => chair.anchor.z).ToArray();
-                var down = carriers.Where(chair => chair.transform.name.StartsWith("SkiBG_Chair__", StringComparison.Ordinal))
-                    .OrderBy(chair => chair.anchor.z).ToArray();
-                if (up.Length < 2 || down.Length < 2)
-                    return;
-                var points = new List<Vector3>();
-                var marks = new Dictionary<Chair,int>();
-                void Mark(IEnumerable<Chair> line)
-                {
-                    foreach (var chair in line)
-                    {
-                        marks.Add(chair,points.Count);
-                        points.Add(chair.anchor);
-                    }
-                }
-                void Turn(Chair end, Chair otherEnd, Vector3 outward)
-                {
-                    var from = end.anchor + 12*outward;
-                    var to = otherEnd.anchor + 12*outward;
-                    var center = (from+to)*.5f;
-                    var radial = from-center;
-                    for (var index = 0; index <= 8; index++)
-                    {
-                        var angle = index*Mathf.PI/8;
-                        points.Add(center + radial*Mathf.Cos(angle) + outward*(radial.magnitude*Mathf.Sin(angle)));
-                    }
-                }
-                Mark(up);
-                Turn(up.Last(),down.First(),(up.Last().anchor-up[up.Length-2].anchor).normalized);
-                Mark(down);
-                Turn(down.Last(),up.First(),(down.Last().anchor-down[down.Length-2].anchor).normalized);
-                rail = SmoothLoop(points);
-                distances = new float[rail.Length];
-                for (var index = 1; index < rail.Length; index++)
-                    distances[index] = distances[index-1] + Vector3.Distance(rail[index-1],rail[index]);
-                chairs = carriers;
                 foreach (var chair in chairs)
                 {
-                    chair.distance = distances[marks[chair]*SamplesPerSegment];
+                    chair.distance = ClosestDistance(chair.anchor);
                     chair.tangent = Heading(chair.distance);
                 }
             }
 
-            private static Vector3[] SmoothLoop(List<Vector3> points)
+            private float ClosestDistance(Vector3 anchor)
             {
-                var count = points.Count;
-                var samples = new Vector3[count*SamplesPerSegment+1];
-                for (var segment=0;segment<count;segment++)
+                var closest=float.PositiveInfinity;
+                var distance=0f;
+                for(var index=1;index<rail.Length;index++)
                 {
-                    var before = points[(segment+count-1)%count];
-                    var from = points[segment];
-                    var to = points[(segment+1)%count];
-                    var after = points[(segment+2)%count];
-                    var startTangent = Vector3.ClampMagnitude((to-before)*.5f,Vector3.Distance(from,to));
-                    var endTangent = Vector3.ClampMagnitude((after-from)*.5f,Vector3.Distance(from,to));
-                    for (var step=0;step<SamplesPerSegment;step++)
-                    {
-                        var t = step/(float)SamplesPerSegment;
-                        var squared = t*t;
-                        var cubed = squared*t;
-                        samples[segment*SamplesPerSegment+step] = (2*cubed-3*squared+1)*from + (cubed-2*squared+t)*startTangent +
-                            (-2*cubed+3*squared)*to + (cubed-squared)*endTangent;
-                    }
+                    var origin=rail[index-1];
+                    var line=rail[index]-origin;
+                    var t=Mathf.Clamp01(Vector3.Dot(anchor-origin,line)/line.sqrMagnitude);
+                    var error=(anchor-origin-t*line).sqrMagnitude;
+                    if(error>=closest)
+                        continue;
+                    closest=error;
+                    distance=Mathf.Lerp(distances[index-1],distances[index],t);
                 }
-                samples[samples.Length-1] = samples[0];
-                return samples;
+                return distance;
             }
 
             private Vector3 At(float distance)

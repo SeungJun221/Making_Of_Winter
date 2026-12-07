@@ -10,6 +10,8 @@ namespace MakingOfWinter
     {
         public MayaTakeAsset take;
         public bool loopPerformance;
+        public bool reversePerformance;
+        [Min(0)] public int reverseHoldFrames;
         public MayaPlacement[] placements;
 
         public ClipCaps clipCaps => ClipCaps.ClipIn | ClipCaps.SpeedMultiplier | (loopPerformance ? ClipCaps.Looping : ClipCaps.None);
@@ -21,6 +23,8 @@ namespace MakingOfWinter
             var playable = ScriptPlayable<MayaTakeClip>.Create(graph);
             playable.GetBehaviour().take = take;
             playable.GetBehaviour().loop = loopPerformance;
+            playable.GetBehaviour().reverse = reversePerformance;
+            playable.GetBehaviour().reverseHoldFrames = reverseHoldFrames;
             playable.GetBehaviour().placements = placements;
             return playable;
         }
@@ -30,6 +34,8 @@ namespace MakingOfWinter
     {
         public MayaTakeAsset take;
         public bool loop;
+        public bool reverse;
+        public int reverseHoldFrames;
         public MayaPlacement[] placements;
     }
 

@@ -105,7 +105,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 55.41666666666667
+    m_PreExtrapolationTime: 54.708333333333336
     m_DisplayName: Making_Of_Winter_21 - Vanellope
   m_Markers:
     m_Objects: []
@@ -127,18 +127,6 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &-9103454068780219545
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-9062878969204317871
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -153,7 +141,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 17e299caf29f0b54eab831b9d5f1a05e, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.5, y: 0, z: 16.37}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.5, y: 0, z: 16.37}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WinterSnowman_FBX_EXPORT_TMP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.5, y: 0, z: 16.37}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-9062378216447441342
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -185,12 +193,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: c5fd7eb3a33874d468e8efd26746834e, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: group1
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
   - path: Vanellope:Group
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 0, y: 0, z: -16.8}
+      position: {x: 4.62, y: 0, z: 4.45}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-8968699331823425457
 MonoBehaviour:
@@ -367,7 +389,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: a3221ddb1ec5dcb46955846e0e4e221c, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.735, y: -0.08173, z: 1.77102}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.41666666
+      position: {x: -0.735, y: -0.08173, z: 1.77102}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.5
+      position: {x: -0.685, y: -0.08173, z: 1.55102}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.75
+      position: {x: -0.54, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.2083334
+      position: {x: -0.2, y: 0, z: -1.8}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 2
+      position: {x: -0.2, y: 0, z: -1.8}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-8523148195451729205
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -517,7 +562,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 13.458333333333332
+    m_Start: 12.041666666666666
     m_ClipIn: 0
     m_Asset: {fileID: 1292243658921452858}
     m_Duration: 0.32
@@ -568,7 +613,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Pack Tap A
   - m_Version: 1
-    m_Start: 13.708333333333332
+    m_Start: 12.291666666666666
     m_ClipIn: 0
     m_Asset: {fileID: -4060637327328606264}
     m_Duration: 0.29
@@ -619,7 +664,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Pack Tap B
   - m_Version: 1
-    m_Start: 14.666666666666666
+    m_Start: 13.25
     m_ClipIn: 0
     m_Asset: {fileID: -2665715149825719087}
     m_Duration: 0.32
@@ -688,7 +733,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Pack Tap A
   - m_Version: 1
-    m_Start: 18.000000000000004
+    m_Start: 16.583333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 3715794168928009252}
     m_Duration: 0.53
@@ -757,7 +802,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping A
   - m_Version: 1
-    m_Start: 18.625000000000004
+    m_Start: 17.208333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -1615889571366738823}
     m_Duration: 0.59
@@ -826,7 +871,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping B
   - m_Version: 1
-    m_Start: 19.291666666666668
+    m_Start: 17.875
     m_ClipIn: 0
     m_Asset: {fileID: 5723488787495269651}
     m_Duration: 0.53
@@ -895,7 +940,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping A
   - m_Version: 1
-    m_Start: 20.125000000000004
+    m_Start: 18.708333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 7244258073532969685}
     m_Duration: 0.53
@@ -964,7 +1009,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping A
   - m_Version: 1
-    m_Start: 20.750000000000004
+    m_Start: 19.333333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 2009807555588448078}
     m_Duration: 0.59
@@ -1033,7 +1078,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping B
   - m_Version: 1
-    m_Start: 21.416666666666668
+    m_Start: 20
     m_ClipIn: 0
     m_Asset: {fileID: 1743132741031432237}
     m_Duration: 0.53
@@ -1102,7 +1147,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping A
   - m_Version: 1
-    m_Start: 24.333333333333336
+    m_Start: 23.083333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 7965715069959805409}
     m_Duration: 0.42
@@ -1171,10 +1216,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Burst
   - m_Version: 1
-    m_Start: 35.541666666666664
+    m_Start: 36.291666666666664
     m_ClipIn: 0
     m_Asset: {fileID: -6877573691877179689}
-    m_Duration: 0.42
+    m_Duration: 0.4166666666666714
     m_TimeScale: 1
     m_ParentTrack: {fileID: -8425842108481859738}
     m_EaseInDuration: 0
@@ -1240,7 +1285,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Burst
   - m_Version: 1
-    m_Start: 38.125
+    m_Start: 38.708333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 4704028713656817306}
     m_Duration: 0.56
@@ -1309,7 +1354,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowman Head Drop
   - m_Version: 1
-    m_Start: 41.583333333333336
+    m_Start: 42.16666666666667
     m_ClipIn: 0
     m_Asset: {fileID: 5414232409506008940}
     m_Duration: 0.59
@@ -1378,7 +1423,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping B
   - m_Version: 1
-    m_Start: 42.208333333333336
+    m_Start: 42.79166666666667
     m_ClipIn: 0
     m_Asset: {fileID: -7694833075378628795}
     m_Duration: 0.53
@@ -1447,7 +1492,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Shaping A
   - m_Version: 1
-    m_Start: 42.916666666666664
+    m_Start: 43.5
     m_ClipIn: 0
     m_Asset: {fileID: 5693204252521121268}
     m_Duration: 0.29
@@ -1516,7 +1561,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Pack Tap B
   - m_Version: 1
-    m_Start: 47.70833333333333
+    m_Start: 48.291666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 7672775398734548595}
     m_Duration: 0.8
@@ -1585,10 +1630,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Floor Swish
   - m_Version: 1
-    m_Start: 48.58333333333333
-    m_ClipIn: 0
+    m_Start: 49.949999999999996
+    m_ClipIn: 0.7833333333333314
     m_Asset: {fileID: 252674964290553519}
-    m_Duration: 0.8
+    m_Duration: 0.016666666666668606
     m_TimeScale: 1
     m_ParentTrack: {fileID: -8425842108481859738}
     m_EaseInDuration: 0
@@ -1654,7 +1699,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Floor Swish
   - m_Version: 1
-    m_Start: 49.45833333333333
+    m_Start: 50.041666666666664
     m_ClipIn: 0
     m_Asset: {fileID: -826279961597695552}
     m_Duration: 0.8
@@ -1728,6 +1773,18 @@ MonoBehaviour:
     volume: 1
     stereoPan: 0
     spatialBlend: 0
+--- !u!114 &-8418034271847208412
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
+  m_Name: ActivationPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-8343916086207360688
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2160,18 +2217,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-8214810452949859288
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-8144481506972236483
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2201,28 +2246,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-8108069375571099153
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 22
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: b5141176c80ef744cad3f00c86c37496, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-8090771718860303056
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2237,12 +2260,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 858198d0299394c4ab9616c131d7d845, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Snow_Props_Lineup_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WS_HeadMotion_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
   - path: Adorabeezle:Group
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 0, y: 0, z: -33}
+      position: {x: 4.15, y: 0, z: -12.2}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-7796925441281800348
 MonoBehaviour:
@@ -2332,7 +2375,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 46.25000000000001
+    m_PreExtrapolationTime: 45.54166666666667
     m_DisplayName: Making_Of_Winter_17_together_making - Vanellope
   m_Markers:
     m_Objects: []
@@ -2406,18 +2449,6 @@ MonoBehaviour:
   m_ClipProperties:
     volume: 1
 --- !u!114 &-7684784028850308222
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &-7654124470292263008
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2582,7 +2613,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 30.541666666666668
+    m_PostExtrapolationTime: 29.833333333333336
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_2 - Adorabeezle
   - m_Version: 1
@@ -2937,7 +2968,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 18.166666666666668
+    m_Start: 16.75
     m_ClipIn: 0
     m_Asset: {fileID: 6354257372402117840}
     m_Duration: 1.62
@@ -3006,7 +3037,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Quiet Chatter A
   - m_Version: 1
-    m_Start: 20.291666666666668
+    m_Start: 18.875
     m_ClipIn: 0
     m_Asset: {fileID: -8449121216404392673}
     m_Duration: 1.62
@@ -3127,7 +3158,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: -4683128719124637683}
-    m_Duration: 59.37499999999999
+    m_Duration: 60.208333333327
     m_TimeScale: 1
     m_ParentTrack: {fileID: -7020881235716273158}
     m_EaseInDuration: 0
@@ -3319,29 +3350,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: d5fde63b5a0bc5849a8804d1a186e2f7, type: 2}
   loopPerformance: 0
-  placements: []
---- !u!114 &-6978950136668828761
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 7
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 760a036db012e31438e1789845a5dcc3, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Snow_Props_Lineup_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WS_HeadMotion_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-6948760328975111791
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3430,7 +3459,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 58.41666666666667
+    m_PreExtrapolationTime: 57.708333333333336
     m_DisplayName: Making_Of_Winter_22 - Vanellope
   m_Markers:
     m_Objects: []
@@ -3481,21 +3510,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-6806055430445588302
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d34ca9da4321f641af071202bce2119, type: 3}
-  m_Name: MayaTakePlayable
-  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
-  take: {fileID: 11400000, guid: c5cfc0495c1bf6546b0b3f4798d10f0b, type: 2}
-  loopPerformance: 0
-  placements: []
 --- !u!114 &-6710053620338138067
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3518,7 +3532,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 26.708333333333336
+    m_Start: 25.291666666666668
     m_ClipIn: 0
     m_Asset: {fileID: 6137189456647903812}
     m_Duration: 0.23
@@ -3587,7 +3601,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 27.166666666666668
+    m_Start: 25.75
     m_ClipIn: 0
     m_Asset: {fileID: -4750298685500101482}
     m_Duration: 0.23
@@ -3656,7 +3670,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 27.75
+    m_Start: 26.333333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -9062378216447441342}
     m_Duration: 0.23
@@ -3725,7 +3739,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 28.833333333333336
+    m_Start: 27.416666666666668
     m_ClipIn: 0
     m_Asset: {fileID: 367751428538365398}
     m_Duration: 0.23
@@ -3794,7 +3808,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 29.291666666666668
+    m_Start: 27.875
     m_ClipIn: 0
     m_Asset: {fileID: 6384527650043816088}
     m_Duration: 0.23
@@ -3863,7 +3877,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 29.875
+    m_Start: 28.458333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -123373293938138072}
     m_Duration: 0.23
@@ -3932,7 +3946,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 30.333333333333336
+    m_Start: 28.916666666666668
     m_ClipIn: 0
     m_Asset: {fileID: -5563765828407985045}
     m_Duration: 0.23
@@ -4001,7 +4015,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 2
   - m_Version: 1
-    m_Start: 30.916666666666668
+    m_Start: 29.5
     m_ClipIn: 0
     m_Asset: {fileID: -7379339425331282491}
     m_Duration: 0.23
@@ -4070,7 +4084,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 2
   - m_Version: 1
-    m_Start: 31.375000000000004
+    m_Start: 29.958333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -8523148195451729205}
     m_Duration: 0.23
@@ -4139,7 +4153,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 3
   - m_Version: 1
-    m_Start: 55.541666666666664
+    m_Start: 56.125
     m_ClipIn: 0
     m_Asset: {fileID: -61183889874559197}
     m_Duration: 0.31
@@ -4208,7 +4222,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 55.95833333333333
+    m_Start: 56.541666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 5245142758372212415}
     m_Duration: 0.31
@@ -4277,7 +4291,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 56.33333333333333
+    m_Start: 56.916666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 9179642714911474197}
     m_Duration: 0.20833333333333348
@@ -4363,94 +4377,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &-6521403831150357374
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Opening Focus Pulls
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 0b493ab5ed39cec4fa76e3833444b73f, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 1
-  m_ApplyFootIK: 1
-  m_Loop: 0
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-6347079467884696129
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 8
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 99f14a6c8917eb34e92bbe19f2f5f484, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-6319930051428490476
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera OFF
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: e935c83e554210442a5a132e30faaaec, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-6232568622585950061
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: 03 At the ski resort
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 6fb455d54c2b2c94e8a4051a8fcf8bdb, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-6167511523412376010
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4710,7 +4636,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 29.333333333333343
+    m_PostExtrapolationTime: 28.625000000000007
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_6 - Adorabeezle
   - m_Version: 1
@@ -5015,28 +4941,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &-5948666299215468570
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 17
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 9cd02fa77c222ca44bad7cec6d8e619f, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-5826154304842652547
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5051,7 +4955,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 4d0fc3079ce25554681792ca7f620eef, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: group1
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-5794806820858267521
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5169,7 +5093,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 20.041666666666668
+    m_PreExtrapolationTime: 19.333333333333336
     m_DisplayName: Making_Of_Winter_9 - Vanellope
   m_Markers:
     m_Objects: []
@@ -5284,75 +5208,6 @@ MonoBehaviour:
   - m_Version: 1
     m_Start: 2.0416666666666665
     m_ClipIn: 0
-    m_Asset: {fileID: -6806055430445588302}
-    m_Duration: 1.4166666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5662232490690528931}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Making_Of_Winter_3
-  - m_Version: 1
-    m_Start: 3.458333333333333
-    m_ClipIn: 0
     m_Asset: {fileID: -362871561295232320}
     m_Duration: 2.041666666666667
     m_TimeScale: 1
@@ -5420,7 +5275,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_4
   - m_Version: 1
-    m_Start: 5.5
+    m_Start: 4.083333333333334
     m_ClipIn: 0
     m_Asset: {fileID: 9050473945225177797}
     m_Duration: 3.1666666666666665
@@ -5489,7 +5344,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_5
   - m_Version: 1
-    m_Start: 8.666666666666666
+    m_Start: 7.25
     m_ClipIn: 0
     m_Asset: {fileID: 3165931304633996433}
     m_Duration: 3
@@ -5558,7 +5413,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_6
   - m_Version: 1
-    m_Start: 11.666666666666666
+    m_Start: 10.25
     m_ClipIn: 0
     m_Asset: {fileID: -6990166296191130368}
     m_Duration: 4.333333333333333
@@ -5627,7 +5482,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_7
   - m_Version: 1
-    m_Start: 16
+    m_Start: 14.583333333333334
     m_ClipIn: 2.2083333333333335
     m_Asset: {fileID: -8090771718860303056}
     m_Duration: 1.833333333333333
@@ -5696,7 +5551,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_8
   - m_Version: 1
-    m_Start: 17.833333333333336
+    m_Start: 16.416666666666668
     m_ClipIn: 0
     m_Asset: {fileID: -5826154304842652547}
     m_Duration: 2.125
@@ -5765,7 +5620,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_9
   - m_Version: 1
-    m_Start: 19.958333333333336
+    m_Start: 18.541666666666668
     m_ClipIn: 0
     m_Asset: {fileID: 6756076657860187457}
     m_Duration: 2
@@ -5834,7 +5689,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_10
   - m_Version: 1
-    m_Start: 21.958333333333336
+    m_Start: 20.541666666666668
     m_ClipIn: 0
     m_Asset: {fileID: -8999298859468421893}
     m_Duration: 4.208333333333333
@@ -5903,7 +5758,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_11_WithSnowBall
   - m_Version: 1
-    m_Start: 26.166666666666668
+    m_Start: 24.75
     m_ClipIn: 0
     m_Asset: {fileID: 771196217289832598}
     m_Duration: 2.125
@@ -5972,7 +5827,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_13_adorabeezle_running
   - m_Version: 1
-    m_Start: 28.291666666666668
+    m_Start: 26.875
     m_ClipIn: 0
     m_Asset: {fileID: 4093139551747783231}
     m_Duration: 3.5833333333333335
@@ -6041,7 +5896,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_13_adorabeezle_running
   - m_Version: 1
-    m_Start: 34.291666666666664
+    m_Start: 34.875
     m_ClipIn: 0
     m_Asset: {fileID: -5004660347064215021}
     m_Duration: 1.8333333333333333
@@ -6110,7 +5965,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_15_adorabeezle_hidding
   - m_Version: 1
-    m_Start: 36.125
+    m_Start: 36.708333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -4353720451502814889}
     m_Duration: 5.25
@@ -6179,7 +6034,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_16
   - m_Version: 1
-    m_Start: 41.375
+    m_Start: 41.958333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 766986844446642500}
     m_Duration: 2.125
@@ -6248,7 +6103,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_17
   - m_Version: 1
-    m_Start: 43.5
+    m_Start: 44.083333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -3043550377735585068}
     m_Duration: 4.041666666666667
@@ -6317,7 +6172,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_19
   - m_Version: 1
-    m_Start: 47.541666666666664
+    m_Start: 48.125
     m_ClipIn: 0
     m_Asset: {fileID: -1301293695710264103}
     m_Duration: 3
@@ -6386,7 +6241,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_20
   - m_Version: 1
-    m_Start: 50.541666666666664
+    m_Start: 51.125
     m_ClipIn: 0
     m_Asset: {fileID: -9062878969204317871}
     m_Duration: 3
@@ -6455,7 +6310,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_21
   - m_Version: 1
-    m_Start: 53.541666666666664
+    m_Start: 54.125
     m_ClipIn: 0
     m_Asset: {fileID: 2846434016137997441}
     m_Duration: 3
@@ -6524,7 +6379,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_22
   - m_Version: 1
-    m_Start: 56.541666666666664
+    m_Start: 57.125
     m_ClipIn: 0
     m_Asset: {fileID: 1808262382127622602}
     m_Duration: 2.0416666666666665
@@ -6592,6 +6447,75 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_23
+  - m_Version: 1
+    m_Start: 59.166666666666664
+    m_ClipIn: 0
+    m_Asset: {fileID: -1295464640927516477}
+    m_Duration: 0.25
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -5662232490690528931}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 23 Hand stays over the lens
   m_Markers:
     m_Objects: []
 --- !u!114 &-5639472969788532734
@@ -6682,7 +6606,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 52.41666666666667
+    m_PreExtrapolationTime: 51.708333333333336
     m_DisplayName: Making_Of_Winter_20 - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -6929,7 +6853,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 26.166666666666668
+    m_Start: 24.75
     m_ClipIn: 0
     m_Asset: {fileID: 400496453417662077}
     m_Duration: 2.125
@@ -6998,7 +6922,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_13_vanellope_running
   - m_Version: 1
-    m_Start: 28.291666666666668
+    m_Start: 26.875
     m_ClipIn: 0
     m_Asset: {fileID: 6630917489822398588}
     m_Duration: 3.5833333333333335
@@ -7067,7 +6991,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_13_vanellope_running
   - m_Version: 1
-    m_Start: 34.291666666666664
+    m_Start: 34.875
     m_ClipIn: 0
     m_Asset: {fileID: 555912421762121214}
     m_Duration: 1.8333333333333333
@@ -7271,1179 +7195,6 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: REC - Start
-  - m_Version: 1
-    m_Start: 3.333333333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: 2741092773653961369}
-    m_Duration: 0.25
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 5.375
-    m_ClipIn: 0
-    m_Asset: {fileID: -206251897833788222}
-    m_Duration: 0.25
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 8.541666666666666
-    m_ClipIn: 0
-    m_Asset: {fileID: 4625263221939152453}
-    m_Duration: 0.25
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 11.583333333333332
-    m_ClipIn: 0
-    m_Asset: {fileID: 280126405151352916}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 15.833333333333334
-    m_ClipIn: 0
-    m_Asset: {fileID: 36849713160646628}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 17.750000000000004
-    m_ClipIn: 0
-    m_Asset: {fileID: -3937437039103247432}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 19.875000000000004
-    m_ClipIn: 0
-    m_Asset: {fileID: -5163874421852598265}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 21.875000000000004
-    m_ClipIn: 0
-    m_Asset: {fileID: -1106710305846645152}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 26.083333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: -1992401641133147642}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 28.208333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: 932107431639893547}
-    m_Duration: 0.2916666666666667
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 34.20833333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: -8214810452949859288}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 41.291666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: 299528763465408101}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 43.416666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: 7618915851509852373}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 47.45833333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: -9103454068780219545}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 50.45833333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: 3114054468925464756}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 53.45833333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: 6974473543418447564}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
-  - m_Version: 1
-    m_Start: 56.45833333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: -7654124470292263008}
-    m_Duration: 0.16666666666666666
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5383984046190117567}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0
-    m_BlendOutDuration: 0
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: REC - Cut
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 1
@@ -8471,8 +7222,77 @@ MonoBehaviour:
   - m_Version: 1
     m_Start: 0
     m_ClipIn: 0
-    m_Asset: {fileID: -6521403831150357374}
-    m_Duration: 5.5
+    m_Asset: {fileID: 1025213414412121960}
+    m_Duration: 4.083333333333334
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -5325808877957077857}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 53.041666666666664
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Palm release and first refocus
+  - m_Version: 1
+    m_Start: 57.125
+    m_ClipIn: 0
+    m_Asset: {fileID: 929101798364019558}
+    m_Duration: 2.2916666666666643
     m_TimeScale: 1
     m_ParentTrack: {fileID: -5325808877957077857}
     m_EaseInDuration: 0
@@ -8536,76 +7356,7 @@ MonoBehaviour:
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
     m_PreExtrapolationTime: 0
-    m_DisplayName: Lens check and refocus
-  - m_Version: 1
-    m_Start: 56.541666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: 5179969952401343915}
-    m_Duration: 2.0416666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -5325808877957077857}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Focus lost behind Vanellope's hand
+    m_DisplayName: Focus follows the closing hand
   m_Markers:
     m_Objects: []
   m_InfiniteClipPreExtrapolation: 0
@@ -8719,28 +7470,6 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
---- !u!114 &-5290909074884045784
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 15
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 08441331caf218e4bacbebc4cea4f688, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-5200657184324590491
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -8829,7 +7558,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 34.75000000000001
+    m_PreExtrapolationTime: 34.04166666666667
     m_DisplayName: Making_Of_Winter_15_adorabeezle_hidding - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -8851,40 +7580,6 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &-5163874421852598265
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &-5106947973581922492
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 13A
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: fb4fe396fa3283c4687d48ff3dfc91e1, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-5038534331535759252
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -8916,12 +7611,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: ba84418a65c8bd442beda16101aedaa6, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 19.38, y: 0, z: 0.33}
+      position: {x: 28.81, y: 0, z: 16.04}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 4.06, y: 0, z: -0.07}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-4994081124820988342
 MonoBehaviour:
@@ -8969,7 +7672,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 5.666666666666667
+    m_Start: 4.25
     m_ClipIn: 0
     m_Asset: {fileID: -3879638581909168410}
     m_Duration: 2.92
@@ -9038,7 +7741,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Rolling
   - m_Version: 1
-    m_Start: 9.458333333333332
+    m_Start: 8.041666666666666
     m_ClipIn: 0
     m_Asset: {fileID: -7777779716576555707}
     m_Duration: 0.55
@@ -9107,7 +7810,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Gathering 1
   - m_Version: 1
-    m_Start: 10.083333333333332
+    m_Start: 8.666666666666666
     m_ClipIn: 0
     m_Asset: {fileID: 7278408503787038846}
     m_Duration: 0.55
@@ -9176,7 +7879,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Gathering 2
   - m_Version: 1
-    m_Start: 10.708333333333332
+    m_Start: 9.291666666666666
     m_ClipIn: 0
     m_Asset: {fileID: -2363646264404898650}
     m_Duration: 0.55
@@ -9212,25 +7915,7 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -9245,7 +7930,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snow Gathering 3
   - m_Version: 1
-    m_Start: 11.041666666666666
+    m_Start: 9.625
     m_ClipIn: 0
     m_Asset: {fileID: 6074375664578207592}
     m_Duration: 0.55
@@ -9257,25 +7942,7 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -9407,7 +8074,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 20.041666666666668
+    m_PreExtrapolationTime: 19.333333333333336
     m_DisplayName: Making_Of_Winter_9 - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -9556,7 +8223,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 24.166666666666668
+    m_PreExtrapolationTime: 23.458333333333336
     m_DisplayName: Making_Of_Winter_11_WithOutSnowBall - Adorabeezle
   - m_Version: 1
     m_Start: 27.666666666666668
@@ -9712,31 +8379,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 7e558f66fff1f4042b22cd38eed55f60, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
-  - path: 
-    pivot: {x: 0, y: 0, z: 0}
-    keys:
-    - time: 0
-      position: {x: 19.66, y: 0, z: 0.15}
-      euler: {x: 0, y: 0, z: 0}
-  - path: group
-    pivot: {x: 0, y: 0, z: 0}
-    keys:
-    - time: 0
-      position: {x: -2.6, y: 0, z: 1.45}
-      euler: {x: 0, y: 0, z: 0}
   - path: vanellope
     pivot: {x: -24.54, y: 0, z: 30.44}
     keys:
     - time: 0
-      position: {x: -21.05, y: 0, z: 28.22}
-      euler: {x: 0, y: 34, z: 0}
+      position: {x: -21.05, y: 0, z: 24.72}
+      euler: {x: 0, y: 41, z: 0}
     - time: 3.1666667
-      position: {x: -21.05, y: 0, z: 28.22}
-      euler: {x: 0, y: 34, z: 0}
+      position: {x: -21.05, y: 0, z: 24.72}
+      euler: {x: 0, y: 41, z: 0}
     - time: 4.2083335
-      position: {x: -21.05, y: 0, z: 28.22}
-      euler: {x: 0, y: 23, z: 0}
+      position: {x: -21.05, y: 0, z: 24.72}
+      euler: {x: 0, y: 30, z: 0}
+  - path: 
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 29.09, y: 0, z: 15.86}
+      euler: {x: 0, y: 0, z: 0}
   - path: WinterSnowman_FBX_EXPORT_TMP/Snowman Head Motion
     pivot: {x: -25.79, y: 5.85, z: 16.94}
     keys:
@@ -9773,6 +8436,12 @@ MonoBehaviour:
     - time: 2.625
       position: {x: -25.92, y: 1.79, z: 20.36}
       euler: {x: 143, y: 0, z: 18}
+  - path: group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.91, y: 0, z: 0.62}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-4131566532076753084
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -9802,18 +8471,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-3937437039103247432
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-3927590049560506479
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -9836,7 +8493,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 23.958333333333336
+    m_Start: 22.833333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -7279044266439855707}
     m_Duration: 0.48
@@ -9905,7 +8562,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip A
   - m_Version: 1
-    m_Start: 31.458333333333332
+    m_Start: 29.458333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 7885857169237555611}
     m_Duration: 0.38
@@ -9974,7 +8631,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Recorder Hit
   - m_Version: 1
-    m_Start: 31.95833333333334
+    m_Start: 32.45833333333333
     m_ClipIn: 0
     m_Asset: {fileID: 6892480954904650471}
     m_Duration: 0.37
@@ -9983,7 +8640,7 @@ MonoBehaviour:
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
     m_BlendInDuration: -1
-    m_BlendOutDuration: 0.16166666666667595
+    m_BlendOutDuration: 0.16166666666666885
     m_MixInCurve:
       serializedVersion: 2
       m_Curve:
@@ -10010,7 +8667,25 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -10025,7 +8700,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip A
   - m_Version: 1
-    m_Start: 32.166666666666664
+    m_Start: 32.66666666666666
     m_ClipIn: 0
     m_Asset: {fileID: 6671619038045275818}
     m_Duration: 0.37
@@ -10033,17 +8708,53 @@ MonoBehaviour:
     m_ParentTrack: {fileID: -3927590049560506479}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
-    m_BlendInDuration: 0.16166666666667595
+    m_BlendInDuration: 0.16166666666666885
     m_BlendOutDuration: 0.16166666666666174
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -10058,7 +8769,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip B
   - m_Version: 1
-    m_Start: 32.375
+    m_Start: 32.87499999999999
     m_ClipIn: 0
     m_Asset: {fileID: -4408167065279413601}
     m_Duration: 0.37
@@ -10070,13 +8781,49 @@ MonoBehaviour:
     m_BlendOutDuration: 0.16166666666666174
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -10091,7 +8838,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip A
   - m_Version: 1
-    m_Start: 32.583333333333336
+    m_Start: 33.08333333333333
     m_ClipIn: 0
     m_Asset: {fileID: -1294848435744830372}
     m_Duration: 0.37
@@ -10103,139 +8850,25 @@ MonoBehaviour:
     m_BlendOutDuration: 0.16166666666666885
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Snowball Whip B
-  - m_Version: 1
-    m_Start: 32.791666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: -8306284339788562217}
-    m_Duration: 0.37
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -3927590049560506479}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0.16166666666666885
-    m_BlendOutDuration: 0.16166666666666174
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Snowball Whip A
-  - m_Version: 1
-    m_Start: 33
-    m_ClipIn: 0
-    m_Asset: {fileID: 4883063665321484150}
-    m_Duration: 0.37
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -3927590049560506479}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0.16166666666666174
-    m_BlendOutDuration: 0.16166666666666174
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Snowball Whip B
-  - m_Version: 1
-    m_Start: 33.208333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: 6716694115456182126}
-    m_Duration: 0.37
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -3927590049560506479}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0.16166666666666174
-    m_BlendOutDuration: 0.16166666666666885
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 0
-    m_PreExtrapolationMode: 0
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Snowball Whip A
-  - m_Version: 1
-    m_Start: 33.416666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: 2039364280278607743}
-    m_Duration: 0.37
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: -3927590049560506479}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0.16166666666666885
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -10274,7 +8907,283 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip B
   - m_Version: 1
-    m_Start: 34.83333333333333
+    m_Start: 33.29166666666666
+    m_ClipIn: 0
+    m_Asset: {fileID: -8306284339788562217}
+    m_Duration: 0.37
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -3927590049560506479}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0.16166666666666885
+    m_BlendOutDuration: 0.16166666666666174
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snowball Whip A
+  - m_Version: 1
+    m_Start: 33.49999999999999
+    m_ClipIn: 0
+    m_Asset: {fileID: 4883063665321484150}
+    m_Duration: 0.37
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -3927590049560506479}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0.16166666666666174
+    m_BlendOutDuration: 0.16166666666666174
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snowball Whip B
+  - m_Version: 1
+    m_Start: 33.70833333333333
+    m_ClipIn: 0
+    m_Asset: {fileID: 6716694115456182126}
+    m_Duration: 0.37
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -3927590049560506479}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0.16166666666666174
+    m_BlendOutDuration: 0.16166666666666885
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snowball Whip A
+  - m_Version: 1
+    m_Start: 33.91666666666666
+    m_ClipIn: 0
+    m_Asset: {fileID: 2039364280278607743}
+    m_Duration: 0.37
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -3927590049560506479}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0.16166666666666885
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snowball Whip B
+  - m_Version: 1
+    m_Start: 35.416666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 1722035755532574039}
     m_Duration: 0.55
@@ -10343,7 +9252,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowball Whip B
   - m_Version: 1
-    m_Start: 43.791666666666664
+    m_Start: 44.625
     m_ClipIn: 0
     m_Asset: {fileID: -1603897828666835057}
     m_Duration: 0.44
@@ -10412,7 +9321,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Face Lean Swish
   - m_Version: 1
-    m_Start: 46.875
+    m_Start: 47.458333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -8656964359347879181}
     m_Duration: 0.3
@@ -10448,7 +9357,25 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -10463,7 +9390,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Adjust Recorder
   - m_Version: 1
-    m_Start: 47.166666666666664
+    m_Start: 47.75
     m_ClipIn: 0
     m_Asset: {fileID: -5693388814226589590}
     m_Duration: 0.32
@@ -10532,7 +9459,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Adjust Recorder
   - m_Version: 1
-    m_Start: 47.875
+    m_Start: 48.458333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -5038534331535759252}
     m_Duration: 0.23
@@ -10601,7 +9528,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowy Clap A
   - m_Version: 1
-    m_Start: 48.45833333333333
+    m_Start: 49.041666666666664
     m_ClipIn: 0
     m_Asset: {fileID: -3863935408761233843}
     m_Duration: 0.23
@@ -10670,7 +9597,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowy Clap A
   - m_Version: 1
-    m_Start: 49.08333333333333
+    m_Start: 49.666666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 5398485022941149400}
     m_Duration: 0.23
@@ -10739,7 +9666,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowy Clap B
   - m_Version: 1
-    m_Start: 49.70833333333333
+    m_Start: 50.291666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 4034519548180980527}
     m_Duration: 0.23
@@ -10808,7 +9735,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Snowy Clap A
   - m_Version: 1
-    m_Start: 57.95833333333333
+    m_Start: 58.541666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 8075951583678863689}
     m_Duration: 0.43
@@ -10877,7 +9804,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Hand To Lens Swish
   - m_Version: 1
-    m_Start: 58.45833333333333
+    m_Start: 59.041666666666664
     m_ClipIn: 0
     m_Asset: {fileID: 5489442348551821723}
     m_Duration: 0.12499999999999978
@@ -11007,7 +9934,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 26.25
+    m_Start: 24.833333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 5199172077804284399}
     m_Duration: 0.23
@@ -11076,7 +10003,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 3
   - m_Version: 1
-    m_Start: 26.75
+    m_Start: 25.333333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 6553220020748608267}
     m_Duration: 0.23
@@ -11145,7 +10072,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 27.291666666666668
+    m_Start: 25.875
     m_ClipIn: 0
     m_Asset: {fileID: 256196272474650320}
     m_Duration: 0.23
@@ -11214,7 +10141,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 27.791666666666668
+    m_Start: 26.375
     m_ClipIn: 0
     m_Asset: {fileID: 8070792247220056720}
     m_Duration: 0.23
@@ -11283,7 +10210,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 28.375
+    m_Start: 26.958333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 8496763850693414069}
     m_Duration: 0.23
@@ -11352,7 +10279,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 3
   - m_Version: 1
-    m_Start: 28.875
+    m_Start: 27.458333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -3182731539530557154}
     m_Duration: 0.23
@@ -11421,7 +10348,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 29.416666666666668
+    m_Start: 28
     m_ClipIn: 0
     m_Asset: {fileID: 726900371829136533}
     m_Duration: 0.23
@@ -11490,7 +10417,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 29.916666666666668
+    m_Start: 28.5
     m_ClipIn: 0
     m_Asset: {fileID: 9106777354015792356}
     m_Duration: 0.23
@@ -11559,7 +10486,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 30.458333333333336
+    m_Start: 29.041666666666668
     m_ClipIn: 0
     m_Asset: {fileID: -1156942855549577970}
     m_Duration: 0.23
@@ -11628,7 +10555,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 30.958333333333336
+    m_Start: 29.541666666666668
     m_ClipIn: 0
     m_Asset: {fileID: 5207453417541864674}
     m_Duration: 0.23
@@ -11697,7 +10624,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 2
   - m_Version: 1
-    m_Start: 31.500000000000004
+    m_Start: 30.083333333333336
     m_ClipIn: 0
     m_Asset: {fileID: 2887993374503513520}
     m_Duration: 0.23
@@ -11766,7 +10693,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 55.416666666666664
+    m_Start: 56
     m_ClipIn: 0
     m_Asset: {fileID: -8258169828296626987}
     m_Duration: 0.31
@@ -11835,7 +10762,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 55.791666666666664
+    m_Start: 56.375
     m_ClipIn: 0
     m_Asset: {fileID: 1160568652442432951}
     m_Duration: 0.31
@@ -11904,7 +10831,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 56.25
+    m_Start: 56.833333333333336
     m_ClipIn: 0
     m_Asset: {fileID: -8262429664307599005}
     m_Duration: 0.2916666666666665
@@ -11995,6 +10922,28 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &-3720301048495113103
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: Fixed Recorder
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 7400000, guid: 0283e79c60224e741b7e34101cfee26f, type: 2}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-3650656640100414597
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -12031,28 +10980,6 @@ MonoBehaviour:
   m_MatchTargetFields: 63
   m_RemoveStartOffset: 0
   m_ApplyFootIK: 1
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-3577892473646040436
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 10
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: bc001bd07858b7745868374b57bca382, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -12233,18 +11160,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 6aa55bba2a46aef4da363d3ac77ee2ad, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
+  - path: WinterSnowman_FBX_EXPORT_TMP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.59, y: 0, z: 16.1}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.59, y: 0, z: 16.1}
+      euler: {x: 0, y: 0, z: 0}
   - path: Adorabeezle:Group
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 7.55, y: 0, z: -5.2}
-      euler: {x: 0, y: 0, z: 0}
-    - time: 2.875
-      position: {x: 7.55, y: 0, z: -5.2}
-      euler: {x: 0, y: 0, z: 0}
-    - time: 3.375
-      position: {x: 0.7, y: 0, z: -5.2}
+      position: {x: 2.3, y: 0, z: -2}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-3025829186313908216
 MonoBehaviour:
@@ -12662,50 +11597,6 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &-2395067580811834259
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 21
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 24c4d5fa4ec6e274d85ee0d827437e66, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-2383729382738640927
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 23
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 1c72b1cbbfd58f149ae94853a4f43d0c, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-2363646264404898650
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -12872,18 +11763,6 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
---- !u!114 &-1992401641133147642
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-1987157090991924009
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13194,7 +12073,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 30ae7a4153d3d164bb761eb45929b1a0, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.58, y: 0, z: 20.05}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 2.52, y: 0, z: 20.05}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WinterSnowman_FBX_EXPORT_TMP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.58, y: 0, z: 20.05}
+      euler: {x: 0, y: 0, z: 0}
+--- !u!114 &-1295464640927516477
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d34ca9da4321f641af071202bce2119, type: 3}
+  m_Name: MayaTakePlayable
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
+  take: {fileID: 11400000, guid: 964c7f0aa3c88c142b709c01e1fa14bb, type: 2}
+  loopPerformance: 0
+  reversePerformance: 1
+  reverseHoldFrames: 6
+  placements:
+  - path: Snow_Props_Lineup_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.49, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 0, y: 0, z: -6.22}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.6666667
+      position: {x: 0, y: 0, z: -4.9}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.3333334
+      position: {x: -0.1, y: 0, z: -2.96}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.625
+      position: {x: -0.31, y: 0, z: -2.12}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.7916666
+      position: {x: -0.62, y: 0, z: -1.59}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.9166666
+      position: {x: -0.77812535, y: 0.1429997, z: -1.045858}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 2
+      position: {x: -0.83661, y: 0.19589, z: -0.8446}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-1294848435744830372
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13416,40 +12362,6 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &-1106710305846645152
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &-944612464141846322
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 6
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 33ed182033623a041a9ed42ac87c827b, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &-826279961597695552
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -13463,6 +12375,23 @@ MonoBehaviour:
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
   m_Clip: {fileID: 8300000, guid: 3f749f8045e36f74bb0a21ef45ab62d2, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &-676160558381245498
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: 2c982e51de1abb945a2523cc23342bd0, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -13623,7 +12552,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 2.125
+    m_PostExtrapolationTime: 1.4166666666666679
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_8 - Vanellope
   - m_Version: 1
@@ -13692,7 +12621,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 9.500000000000004
+    m_PostExtrapolationTime: 9.5
     m_PreExtrapolationTime: 0
     m_DisplayName: Making_Of_Winter_10 - Vanellope
   - m_Version: 1
@@ -14189,7 +13118,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: f34b33fb1ab465543b5c9abb904769d0, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -3.66, y: 0, z: 31.6}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &-292579508785013975
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14278,7 +13215,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 58.41666666666667
+    m_PreExtrapolationTime: 57.708333333333336
     m_DisplayName: Making_Of_Winter_22 - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -14300,18 +13237,6 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &-206251897833788222
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &-123373293938138072
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14377,24 +13302,14 @@ MonoBehaviour:
   - {fileID: -7258297319711375181}
   - {fileID: -3788132782445428286}
   - {fileID: -6710053620338138067}
-  m_FixedDuration: 59.374999999998664
+  - {fileID: 7188232872341823332}
+  - {fileID: 6392754754555121273}
+  m_FixedDuration: 60.208333333327
   m_EditorSettings:
     m_Framerate: 24
     m_ScenePreview: 1
   m_DurationMode: 1
   m_MarkerTrack: {fileID: 0}
---- !u!114 &36849713160646628
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &144364998948761112
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14451,30 +13366,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &280126405151352916
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &299528763465408101
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &367751428538365398
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14506,16 +13397,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 0c833cf8061e0ab45a733668ec1c6467, type: 2}
   loopPerformance: 1
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: 15.71, y: 0, z: 11.52}
     keys:
     - time: 0
-      position: {x: 19.5, y: 0, z: 19.5}
-      euler: {x: 0, y: -90, z: 0}
+      position: {x: -15.65, y: 0, z: 38.65}
+      euler: {x: 0, y: 90, z: 0}
     - time: 2.125
-      position: {x: 3.7813754, y: 0, z: 19.5}
-      euler: {x: 0, y: -90, z: 0}
+      position: {x: 5.65, y: 0, z: 38.65}
+      euler: {x: 0, y: 90, z: 0}
 --- !u!114 &526745808649961133
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -14540,1421 +13433,8 @@ MonoBehaviour:
   - m_Version: 1
     m_Start: 0
     m_ClipIn: 0
-    m_Asset: {fileID: 8772893311542197430}
-    m_Duration: 2.0416666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Lens check
-  - m_Version: 1
-    m_Start: 2.0416666666666665
-    m_ClipIn: 0
-    m_Asset: {fileID: 5046504758872277771}
-    m_Duration: 1.4166666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Vanellope starts the vlog
-  - m_Version: 1
-    m_Start: 3.458333333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: -6232568622585950061}
-    m_Duration: 2.041666666666667
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: At the ski resort
-  - m_Version: 1
-    m_Start: 5.5
-    m_ClipIn: 0
-    m_Asset: {fileID: 3462558380767030084}
-    m_Duration: 3.1666666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 05 Wide, snowball enters from the left
-  - m_Version: 1
-    m_Start: 8.666666666666666
-    m_ClipIn: 0
-    m_Asset: {fileID: -944612464141846322}
-    m_Duration: 3
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 06 Wide, gather snow
-  - m_Version: 1
-    m_Start: 11.666666666666666
-    m_ClipIn: 0
-    m_Asset: {fileID: -6978950136668828761}
-    m_Duration: 4.333333333333333
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 07 Wide, pack the snowman
-  - m_Version: 1
-    m_Start: 16
-    m_ClipIn: 0
-    m_Asset: {fileID: -6347079467884696129}
-    m_Duration: 1.833333333333333
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 08 Behind Adorabeezle from her first step
-  - m_Version: 1
-    m_Start: 17.833333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: 5589910244344837319}
-    m_Duration: 2.125
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 09 Wide, shape the snow together
-  - m_Version: 1
-    m_Start: 19.958333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: -3577892473646040436}
-    m_Duration: 2
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 10 Wide, switch sides
-  - m_Version: 1
-    m_Start: 21.958333333333336
-    m_ClipIn: 0
-    m_Asset: {fileID: 1174076943695731272}
-    m_Duration: 4.208333333333333
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 11 Adorabeezle throws, Vanellope gets hit
-  - m_Version: 1
-    m_Start: 26.166666666666668
-    m_ClipIn: 0
-    m_Asset: {fileID: -5106947973581922492}
-    m_Duration: 2.125
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 13 Chase, left to right
-  - m_Version: 1
-    m_Start: 28.291666666666668
-    m_ClipIn: 0
-    m_Asset: {fileID: 4490413670106742930}
-    m_Duration: 3.5833333333333335
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 13 Chase returns and hits the camera
-  - m_Version: 1
-    m_Start: 31.875000000000004
-    m_ClipIn: 0
-    m_Asset: {fileID: 2888168220590973574}
-    m_Duration: 2.4166666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: 0.000000000000007105427357601002
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: Snowballs cross the tipped lens
-  - m_Version: 1
-    m_Start: 34.291666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: -5290909074884045784}
-    m_Duration: 1.8333333333333333
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: 0.000000000000007105427357601002
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 15 Snowball hits the snowman
-  - m_Version: 1
-    m_Start: 36.125
-    m_ClipIn: 0
-    m_Asset: {fileID: 7385569686891435945}
-    m_Duration: 5.25
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 16 Head wobbles and falls
-  - m_Version: 1
-    m_Start: 41.375
-    m_ClipIn: 0
-    m_Asset: {fileID: -5948666299215468570}
-    m_Duration: 2.125
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 17 Rebuild the plain snowman head
-  - m_Version: 1
-    m_Start: 43.5
-    m_ClipIn: 0
-    m_Asset: {fileID: 7151755038690652729}
-    m_Duration: 4.041666666666667
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 19 Fixed front camera as Adorabeezle leans in
-  - m_Version: 1
-    m_Start: 47.541666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: 3242445790583102950}
-    m_Duration: 3
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 20 Applause and snow on the ground
-  - m_Version: 1
-    m_Start: 50.541666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: -2395067580811834259}
-    m_Duration: 3
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 21 The finished snowman
-  - m_Version: 1
-    m_Start: 53.541666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: -8108069375571099153}
-    m_Duration: 3
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 22 Walk away, two sets of footsteps
-  - m_Version: 1
-    m_Start: 56.541666666666664
-    m_ClipIn: 0
-    m_Asset: {fileID: -2383729382738640927}
-    m_Duration: 2.0416666666666665
-    m_TimeScale: 1
-    m_ParentTrack: {fileID: 526745808649961133}
-    m_EaseInDuration: 0
-    m_EaseOutDuration: 0
-    m_BlendInDuration: -1
-    m_BlendOutDuration: -1
-    m_MixInCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_MixOutCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    m_BlendInCurveMode: 0
-    m_BlendOutCurveMode: 0
-    m_ExposedParameterNames: []
-    m_AnimationCurves: {fileID: 0}
-    m_Recordable: 0
-    m_PostExtrapolationMode: 1
-    m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
-    m_DisplayName: 23 Hand reaches the lens
-  - m_Version: 1
-    m_Start: 58.58333333333333
-    m_ClipIn: 0
-    m_Asset: {fileID: -6319930051428490476}
-    m_Duration: 0.7916666666666666
+    m_Asset: {fileID: -3720301048495113103}
+    m_Duration: 60.208333333325996
     m_TimeScale: 1
     m_ParentTrack: {fileID: 526745808649961133}
     m_EaseInDuration: 0
@@ -16018,7 +13498,7 @@ MonoBehaviour:
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
     m_PreExtrapolationTime: 0
-    m_DisplayName: Recorder powered off
+    m_DisplayName: Fixed recorder for the entire film
   m_Markers:
     m_Objects: []
   m_InfiniteClipPreExtrapolation: 0
@@ -16127,7 +13607,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 46.25000000000001
+    m_PreExtrapolationTime: 45.54166666666667
     m_DisplayName: Making_Of_Winter_17_together_making - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -16163,13 +13643,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 5c40b765045d5ff47a725f903c4874f8, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: -1.35, y: 0, z: 28.05}
+      position: {x: 9.3, y: 0, z: 40.26}
       euler: {x: 0, y: 180, z: 0}
+    - time: 0.5
+      position: {x: 9.3, y: 0, z: 40.26}
+      euler: {x: 0, y: 180, z: 0}
+    - time: 0.6666667
+      position: {x: 9.28, y: 0, z: 40.27}
+      euler: {x: 0, y: 198, z: 0}
+    - time: 0.9166667
+      position: {x: 9.24, y: 0, z: 40.35}
+      euler: {x: 0, y: 228, z: 0}
+    - time: 1.1666666
+      position: {x: 9.13, y: 0, z: 40.53}
+      euler: {x: 0, y: 245, z: 0}
+    - time: 1.4166666
+      position: {x: 8.93, y: 0, z: 40.83}
+      euler: {x: 0, y: 241, z: 0}
+    - time: 1.625
+      position: {x: 8.77, y: 0, z: 41.01}
+      euler: {x: 0, y: 231, z: 0}
+    - time: 1.7916666
+      position: {x: 8.715, y: 0, z: 41.058}
+      euler: {x: 0, y: 223.8, z: 0}
 --- !u!114 &718767428760573096
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16223,7 +13726,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: a475f9bc2b2a4ff4aab080573eb32a0c, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 9.43, y: 0, z: 15.71}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 9.43, y: 0, z: 15.71}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WinterSnowman_FBX_EXPORT_TMP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 9.43, y: 0, z: 15.71}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &771196217289832598
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16238,16 +13761,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: d3426f602219f4e4b95480555d030cc1, type: 2}
   loopPerformance: 1
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: -21.01, y: 0, z: -6.49}
     keys:
     - time: 0
-      position: {x: 14, y: 0, z: 19}
-      euler: {x: 0, y: -90, z: 0}
+      position: {x: -7.75, y: 0, z: 39}
+      euler: {x: 0, y: 90, z: 0}
     - time: 2.125
-      position: {x: -7.78125, y: 0, z: 19}
-      euler: {x: 0, y: -90, z: 0}
+      position: {x: 13.55, y: 0, z: 39}
+      euler: {x: 0, y: 90, z: 0}
 --- !u!114 &796277713534128875
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16282,7 +13807,7 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &932107431639893547
+--- !u!114 &929101798364019558
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -16291,9 +13816,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: Closing Lens Defocus
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 7400000, guid: 0de47fc7547f3d447909604ad13160d3, type: 2}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &1008694911037929909
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16318,6 +13853,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
+--- !u!114 &1025213414412121960
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: Opening Focus Pulls
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 7400000, guid: 0b493ab5ed39cec4fa76e3833444b73f, type: 2}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 1
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &1055629602693937096
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16462,28 +14019,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &1174076943695731272
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 11
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 128ee72b21480a847b2c55ba8f785cab, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &1217116132650367561
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -16733,30 +14268,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 964c7f0aa3c88c142b709c01e1fa14bb, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
+  - path: Snow_Props_Lineup_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -0.49, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
   - path: Vanellope:Group
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 0, y: 0, z: -2.75}
+      position: {x: 0, y: 0, z: -6.22}
       euler: {x: 0, y: 0, z: 0}
-    - time: 1.4583334
-      position: {x: 0, y: 0, z: -2.75}
+    - time: 0.6666667
+      position: {x: 0, y: 0, z: -4.9}
       euler: {x: 0, y: 0, z: 0}
-    - time: 1.6666666
-      position: {x: -0.3, y: 0, z: -2.125}
+    - time: 1.3333334
+      position: {x: -0.1, y: 0, z: -2.96}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 1.625
+      position: {x: -0.31, y: 0, z: -2.12}
       euler: {x: 0, y: 0, z: 0}
     - time: 1.7916666
-      position: {x: -0.63, y: 0, z: -1.75}
-      euler: {x: 0, y: 0, z: 0}
-    - time: 1.8333334
-      position: {x: -0.7, y: 0, z: -1.6099998}
+      position: {x: -0.62, y: 0, z: -1.59}
       euler: {x: 0, y: 0, z: 0}
     - time: 1.9166666
-      position: {x: -0.83, y: 0, z: -1.33}
+      position: {x: -0.77812535, y: 0.1429997, z: -1.045858}
       euler: {x: 0, y: 0, z: 0}
     - time: 2
-      position: {x: -0.88, y: 0, z: -1.05}
+      position: {x: -0.83661, y: 0.19589, z: -0.8446}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &1842427396018029991
 MonoBehaviour:
@@ -17001,18 +14544,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &2741092773653961369
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &2846434016137997441
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -17027,7 +14558,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 8120dd9c013ef3c418374399fa8c4dea, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.87, y: 0, z: 19.56}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.87, y: 0, z: 22.56}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WinterSnowman_FBX_EXPORT_TMP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: -1.87, y: 0, z: 22.56}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &2887993374503513520
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -17045,28 +14596,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &2888168220590973574
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera Barrage
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 803a9ea8bcb78c7439b69113b02ebbfe, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &2895279504260247612
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -17111,18 +14640,6 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &3114054468925464756
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &3120659787863682867
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -17252,29 +14769,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 96509029bcef2244c9a3ccf9b7d0c429, type: 2}
   loopPerformance: 0
-  placements: []
---- !u!114 &3242445790583102950
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 20
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: a6288601aec0d274788607ce4d56c9b4, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 22.7, y: 0, z: -13}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &3319288119091179479
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -17402,28 +14905,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &3462558380767030084
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 5
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 30bae5d7ea778ea40902208d8a422161, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &3679091762213457302
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18439,28 +15920,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: d3426f602219f4e4b95480555d030cc1, type: 2}
   loopPerformance: 1
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: -21.01, y: 0, z: -6.49}
     keys:
     - time: 0
-      position: {x: -14, y: 0, z: 21}
-      euler: {x: 0, y: 90, z: 0}
-    - time: 1.25
-      position: {x: -1.1875, y: 0, z: 22}
-      euler: {x: 0, y: 80, z: 0}
-    - time: 2.0833333
-      position: {x: 2.2, y: 0, z: 29.6}
-      euler: {x: 0, y: 16, z: 0}
-    - time: 2.6666667
-      position: {x: 1.5, y: 0, z: 34.4}
-      euler: {x: 0, y: -9, z: 0}
+      position: {x: 14.5, y: 0, z: 29.6}
+      euler: {x: 0, y: -32, z: 0}
+    - time: 1.4166666
+      position: {x: 6.7, y: 0, z: 41.5}
+      euler: {x: 0, y: -32, z: 0}
+    - time: 2.1666667
+      position: {x: 2.1, y: 0, z: 47.45}
+      euler: {x: 0, y: -27, z: 0}
+    - time: 2.5833333
+      position: {x: 0.85, y: 0, z: 51.3}
+      euler: {x: 0, y: -16, z: 0}
     - time: 3.1666667
-      position: {x: 0, y: 0, z: 39.1}
-      euler: {x: 0, y: -15, z: 0}
+      position: {x: 0.1, y: 0, z: 56}
+      euler: {x: 0, y: -12, z: 0}
     - time: 3.5833333
-      position: {x: -0.8, y: 0, z: 43.1}
-      euler: {x: 0, y: -14, z: 0}
+      position: {x: -0.9, y: 0, z: 59.2}
+      euler: {x: 0, y: -13, z: 0}
 --- !u!114 &4205445601416312635
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18495,40 +15978,6 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &4490413670106742930
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 13B
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 1695ca262fcf045469390567ce539d25, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &4625263221939152453
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &4704028713656817306
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18597,7 +16046,7 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &5046504758872277771
+--- !u!114 &5132533304424164705
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -18606,19 +16055,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: 02 Vanellope starts the vlog
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 45c9565b8771bde4bb67a69e4671c31b, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
+  m_Name: ActivationPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &5179293504525830350
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18631,28 +16070,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &5179969952401343915
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Closing Lens Defocus
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 0de47fc7547f3d447909604ad13160d3, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 1
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &5199172077804284399
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -18921,28 +16338,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &5589910244344837319
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 9
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: eacda38be3ea37d4c99e7275f6b3b741, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &5611909157105484030
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -19292,7 +16687,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 24.166666666666668
+    m_PreExtrapolationTime: 23.458333333333336
     m_DisplayName: Making_Of_Winter_11_WithOutSnowBall - Vanellope
   - m_Version: 1
     m_Start: 27.666666666666668
@@ -19408,7 +16803,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 6895250655549509616}
-    m_Duration: 58.58333333333333
+    m_Duration: 59.20833333333333
     m_TimeScale: 1
     m_ParentTrack: {fileID: 5992686145752938832}
     m_EaseInDuration: 0
@@ -19718,6 +17113,99 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &6392754754555121273
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21bf7f712d84d26478ebe6a299f21738, type: 3}
+  m_Name: Snow during Gathering
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 7.25
+    m_ClipIn: 0
+    m_Asset: {fileID: 5132533304424164705}
+    m_Duration: 3
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6392754754555121273}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 06 No hollows
+  m_Markers:
+    m_Objects: []
+  m_PostPlaybackState: 2
 --- !u!114 &6429706292021437569
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -19950,7 +17438,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 22.166666666666668
+    m_PreExtrapolationTime: 21.458333333333336
     m_DisplayName: Making_Of_Winter_10 - Adorabeezle
   m_Markers:
     m_Objects: []
@@ -19986,25 +17474,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 0c833cf8061e0ab45a733668ec1c6467, type: 2}
   loopPerformance: 1
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: 
     pivot: {x: 15.71, y: 0, z: 11.52}
     keys:
     - time: 0
-      position: {x: -17, y: 0, z: 24}
-      euler: {x: 0, y: 90, z: 0}
-    - time: 1.375
-      position: {x: -6.8291254, y: 0, z: 24.1}
-      euler: {x: 0, y: 86, z: 0}
-    - time: 2.5833333
-      position: {x: -3.5, y: 0, z: 28.4}
-      euler: {x: 0, y: 30, z: 0}
-    - time: 3.1666667
-      position: {x: -2.45, y: 0, z: 32.8}
-      euler: {x: 0, y: 15, z: 0}
-    - time: 3.5833333
-      position: {x: -1.7, y: 0, z: 36.3}
-      euler: {x: 0, y: 12, z: 0}
+      position: {x: 18.608824, y: 0, z: 22.650002}
+      euler: {x: 0, y: -32, z: 0}
+    - time: 0.7916667
+      position: {x: 14.25, y: 0, z: 29.300001}
+      euler: {x: 0, y: -32, z: 0}
+    - time: 2.2083333
+      position: {x: 6.45, y: 0, z: 41.2}
+      euler: {x: 0, y: -32, z: 0}
+    - time: 2.9583335
+      position: {x: 1.8499999, y: 0, z: 47.15}
+      euler: {x: 0, y: -27, z: 0}
+    - time: 3.375
+      position: {x: 0.6, y: 0, z: 51}
+      euler: {x: 0, y: -16, z: 0}
+    - time: 3.9583335
+      position: {x: -0.15, y: 0, z: 55.7}
+      euler: {x: 0, y: -12, z: 0}
+    - time: 4.375
+      position: {x: -1.15, y: 0, z: 58.9}
+      euler: {x: 0, y: -13, z: 0}
 --- !u!114 &6671619038045275818
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -20220,7 +17716,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 48.37500000000001
+    m_PreExtrapolationTime: 47.66666666666667
     m_DisplayName: Making_Of_Winter_19 - Vanellope
   m_Markers:
     m_Objects: []
@@ -20256,7 +17752,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: 53bea7ab5a957cb48990e5b0c9506061, type: 2}
   loopPerformance: 0
-  placements: []
+  reversePerformance: 0
+  reverseHoldFrames: 0
+  placements:
+  - path: Vanellope:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Adorabeezle:Group
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: Snow_Props_Lineup_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
+  - path: WS_HeadMotion_GRP
+    pivot: {x: 0, y: 0, z: 0}
+    keys:
+    - time: 0
+      position: {x: 3.15, y: 0, z: 16}
+      euler: {x: 0, y: 0, z: 0}
 --- !u!114 &6837133676862425104
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -20279,10 +17801,10 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 3.8749999999999996
+    m_Start: 2.5416666666666665
     m_ClipIn: 0
     m_Asset: {fileID: 928688668051658229}
-    m_Duration: 0.35
+    m_Duration: 0.39800000190734863
     m_TimeScale: 1
     m_ParentTrack: {fileID: 6837133676862425104}
     m_EaseInDuration: 0
@@ -20348,10 +17870,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 4.75
+    m_Start: 3.4166666666666665
     m_ClipIn: 0
     m_Asset: {fileID: -3650656640100414597}
-    m_Duration: 0.35
+    m_Duration: 0.41600000858306885
     m_TimeScale: 1
     m_ParentTrack: {fileID: 6837133676862425104}
     m_EaseInDuration: 0
@@ -20417,7 +17939,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 2
   - m_Version: 1
-    m_Start: 5.791666666666667
+    m_Start: 4.375
     m_ClipIn: 0
     m_Asset: {fileID: -8746675412274005715}
     m_Duration: 0.32
@@ -20486,7 +18008,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 3
   - m_Version: 1
-    m_Start: 6.125
+    m_Start: 4.708333333333334
     m_ClipIn: 0
     m_Asset: {fileID: 796277713534128875}
     m_Duration: 0.32
@@ -20555,7 +18077,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 6.5
+    m_Start: 5.083333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -3749222473414398198}
     m_Duration: 0.32
@@ -20624,7 +18146,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
   - m_Version: 1
-    m_Start: 6.875
+    m_Start: 5.458333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -9208422457358603177}
     m_Duration: 0.32
@@ -20693,7 +18215,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 1
   - m_Version: 1
-    m_Start: 7.25
+    m_Start: 5.833333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -2724266197274281005}
     m_Duration: 0.32
@@ -20762,7 +18284,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 2
   - m_Version: 1
-    m_Start: 7.625
+    m_Start: 6.208333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -7700976527179475527}
     m_Duration: 0.32
@@ -20831,7 +18353,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 3
   - m_Version: 1
-    m_Start: 8
+    m_Start: 6.583333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -8114710578321263259}
     m_Duration: 0.32
@@ -20900,7 +18422,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 4
   - m_Version: 1
-    m_Start: 8.416666666666666
+    m_Start: 7
     m_ClipIn: 0
     m_Asset: {fileID: -6048649761414611924}
     m_Duration: 0.32
@@ -20968,6 +18490,75 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: Packed Snow Step 5
+  - m_Version: 1
+    m_Start: 3.9166666666666665
+    m_ClipIn: 0
+    m_Asset: {fileID: -676160558381245498}
+    m_Duration: 0.1666666666666674
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 6837133676862425104}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Packed Snow Step 1
   m_Markers:
     m_Objects: []
   m_TrackProperties:
@@ -21009,18 +18600,6 @@ MonoBehaviour:
   m_ClipProperties:
     volume: 1
 --- !u!114 &6971175478195877303
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &6974473543418447564
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -21125,7 +18704,7 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 2
---- !u!114 &7151755038690652729
+--- !u!114 &7188232872341823332
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -21134,19 +18713,159 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 19
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 88b3a8d0ef4ce2741ab7e4acee208c01, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  m_Script: {fileID: 11500000, guid: 21bf7f712d84d26478ebe6a299f21738, type: 3}
+  m_Name: Snow Relief
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: 8951026918587590585}
+    m_Duration: 7.25
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 7188232872341823332}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snow relief before gathering
+  - m_Version: 1
+    m_Start: 10.25
+    m_ClipIn: 0
+    m_Asset: {fileID: -8418034271847208412}
+    m_Duration: 49.958333333328
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 7188232872341823332}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: 0
+    m_BlendOutDuration: 0
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Snow relief after gathering
+  m_Markers:
+    m_Objects: []
+  m_PostPlaybackState: 2
 --- !u!114 &7244258073532969685
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -21205,41 +18924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
   m_Name: ActivationPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &7385569686891435945
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: Camera 16
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: 5fa7dfd2864b43d4cbbc6729b85bf2cd, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &7522041264208317811
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
-  m_Name: ActivationPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
---- !u!114 &7618915851509852373
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -21397,28 +19082,6 @@ MonoBehaviour:
   m_Loop: 2
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &8772893311542197430
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
-  m_Name: 01 Lens check
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
-  m_Clip: {fileID: 7400000, guid: e1f13396c3741744a98810625ccbdb0d, type: 2}
-  m_Position: {x: 0, y: 0, z: 0}
-  m_EulerAngles: {x: 0, y: 0, z: 0}
-  m_UseTrackMatchFields: 1
-  m_MatchTargetFields: 63
-  m_RemoveStartOffset: 0
-  m_ApplyFootIK: 0
-  m_Loop: 2
-  m_Version: 1
-  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &8871329673098191968
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -21507,7 +19170,7 @@ MonoBehaviour:
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
     m_PostExtrapolationTime: Infinity
-    m_PreExtrapolationTime: 41.00000000000001
+    m_PreExtrapolationTime: 40.29166666666667
     m_DisplayName: Making_Of_Winter_16_together_eyecontact - Vanellope
   m_Markers:
     m_Objects: []
@@ -21529,6 +19192,18 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
+--- !u!114 &8951026918587590585
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fde0d25a170598d46a0b9dc16b4527a5, type: 3}
+  m_Name: ActivationPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.ActivationPlayableAsset
 --- !u!114 &9050473945225177797
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -21543,24 +19218,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakePlayable
   take: {fileID: 11400000, guid: d5ad7e952f26d3f4bb8fa913736e0323, type: 2}
   loopPerformance: 0
+  reversePerformance: 0
+  reverseHoldFrames: 0
   placements:
   - path: Vanellope:Group
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 6.2, y: 0, z: 0}
-      euler: {x: 0, y: 0, z: 0}
-    - time: 3.125
-      position: {x: -8, y: 0, z: 0}
+      position: {x: -7.7, y: 0, z: -8.4}
       euler: {x: 0, y: 0, z: 0}
   - path: Snow_Props_Lineup_GRP/DisplayHeadSnowball_Placement_GRP
     pivot: {x: 0, y: 0, z: 0}
     keys:
     - time: 0
-      position: {x: 6.2, y: 0, z: 0}
-      euler: {x: 0, y: 0, z: 0}
-    - time: 3.125
-      position: {x: -8, y: 0, z: 0}
+      position: {x: -7.7, y: 0, z: -8.4}
       euler: {x: 0, y: 0, z: 0}
 --- !u!114 &9106777354015792356
 MonoBehaviour:
