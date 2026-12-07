@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f956a9a8817c5f7419687a98ce4228af, type: 3}
+  m_Name: Making_Of_Winter_17
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakeAsset
+  layout: {fileID: 4617922116450583048, guid: 68fd0165ca2288643aecff77e721635f, type: 3}
+  sampleFile: Making Of Winter/Making_Of_Winter_17.mwframes
+  containsMap: 1
+  firstFrame: 0
+  frameCount: 51
+  framesPerSecond: 24

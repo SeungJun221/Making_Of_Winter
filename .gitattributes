@@ -1,0 +1,4 @@
+*.mwframes filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+"/Assets/Making Of Winter/Work/Motions/*.anim" filter=lfs diff=lfs merge=lfs -text
+"/Assets/Making Of Winter/Work/Restored Faces/Meshes/*.asset" filter=lfs diff=lfs merge=lfs -text
