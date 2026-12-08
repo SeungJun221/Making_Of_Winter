@@ -28,6 +28,8 @@ namespace MakingOfWinter
             [Range(0, .12f)] public float headLumpinessAfter;
             [Tooltip("Head scale after the change, e.g. slightly squashed where it hit the ground.")]
             public Vector3 headScaleAfter;
+            [Tooltip("Hold the head at this size (Maya units, bottom kept in place) instead of the take's own, e.g. so it does not grow. Zero: use the take.")]
+            public Vector3 headSize;
         }
 
         public PlayableDirector sequence;
@@ -36,6 +38,14 @@ namespace MakingOfWinter
         public string[] headNames = { "DisplayHeadSnowball:snowballShape", "Snowman_Head_02Shape" };
         [Tooltip("Face, buttons and arms; they are moved onto the round surface so they never sink into it.")]
         public string[] decorationKeywords = { "Coal", "Eye", "Smile", "Carrot", "Twig", "Head_03", "Head_04", "Head_05", "Head_06", "Head_07", "Head_08", "Head_09", "Head_10" };
+
+        [Header("When pieces appear")]
+        [Tooltip("Buttons and arms are hidden before this take starts, on every snowman.")]
+        public string buttonsAndArmsFrom = "Making_Of_Winter_19";
+        public string[] buttonAndArmKeywords = { "Coal_Button", "Twig" };
+        [Tooltip("The face is hidden before this take starts, on every snowman.")]
+        public string faceFrom = "Making_Of_Winter_20";
+        public string[] faceKeywords = { "Eye", "Smile", "Carrot", "Head_03", "Head_04", "Head_05", "Head_06", "Head_07", "Head_08", "Head_09", "Head_10" };
 
         [Header("Snowmen outside the takes")]
         [Tooltip("Stand-in snowmen placed in the scene (e.g. behind shots whose take has none).")]
@@ -53,6 +63,7 @@ namespace MakingOfWinter
         private readonly Dictionary<Transform, Vector3> decorationHomes = new();
         private readonly List<Renderer> stillHidden = new();
         private readonly Dictionary<int, Mesh> bodies = new();
+        private bool hideButtonsAndArms, hideFace;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void HookRuntime() => Hook();
@@ -138,6 +149,8 @@ namespace MakingOfWinter
             drawn.Clear();
             decorations.Clear();
             stillHidden.Clear();
+            hideButtonsAndArms = Before(buttonsAndArmsFrom);
+            hideFace = Before(faceFrom);
             if (extras != null)
                 foreach (var extra in extras)
                     if (extra != null && extra.gameObject.activeInHierarchy)
@@ -166,11 +179,23 @@ namespace MakingOfWinter
             {
                 if (body.enabled && body.gameObject.activeInHierarchy && IsDecoration(body.name))
                     decorations.Add(body);
+                if (hideFace && Matches(body.name, faceKeywords) || hideButtonsAndArms && Matches(body.name, buttonAndArmKeywords))
+                {
+                    if (!body.forceRenderingOff)
+                        body.forceRenderingOff = true;
+                    stillHidden.Add(body);
+                    continue;
+                }
                 bool isBody = Array.IndexOf(bodyNames, body.name) >= 0, isHead = Array.IndexOf(headNames, body.name) >= 0;
                 if (!isBody && !isHead)
                     continue;
                 float lumpiness = isBody ? entry.lumpiness : changed ? entry.headLumpinessAfter : entry.headLumpiness;
                 var scale = isHead && changed && entry.headScaleAfter != Vector3.zero ? entry.headScaleAfter : Vector3.one;
+                if (isHead && entry.headSize != Vector3.zero)
+                {
+                    var own = body.localBounds.size;
+                    scale = Vector3.Scale(scale, new Vector3(Ratio(entry.headSize.x, own.x), Ratio(entry.headSize.y, own.y), Ratio(entry.headSize.z, own.z)));
+                }
                 // Only touch the flag when it changes; toggling it every frame makes the
                 // GPU Resident Drawer flash the original body.
                 if (!body.forceRenderingOff)
@@ -189,6 +214,31 @@ namespace MakingOfWinter
             foreach (var keyword in decorationKeywords)
                 if (name.Contains(keyword))
                     return true;
+            return false;
+        }
+
+        private static float Ratio(float size, float own) => own > 1e-4f ? size / own : 1;
+
+        private static bool Matches(string name, string[] keywords)
+        {
+            if (keywords == null || !name.StartsWith("Snowman_"))
+                return false;
+            foreach (var keyword in keywords)
+                if (name.Contains(keyword))
+                    return true;
+            return false;
+        }
+
+        // True while the timeline is before the named take starts.
+        private bool Before(string take)
+        {
+            if (string.IsNullOrEmpty(take) || sequence == null || sequence.playableAsset is not TimelineAsset timeline)
+                return false;
+            foreach (var track in timeline.GetOutputTracks())
+                if (track is MayaTakeTrack)
+                    foreach (var clip in track.GetClips())
+                        if (clip.displayName == take)
+                            return sequence.time < clip.start;
             return false;
         }
 

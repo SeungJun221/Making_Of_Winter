@@ -22,11 +22,15 @@ namespace MakingOfWinter
             public string cut;
             [Tooltip("0 keeps the sunset colour; 1 makes sunlight and white balance neutral for close-ups.")]
             [Range(0, 1)] public float neutralize;
+            [Tooltip("Pushes this cut further into the sunset (darker, warmer); negative brings it back toward daylight.")]
+            [Range(-.3f, .3f)] public float deepen;
         }
 
         public PlayableDirector sequence;
         [Tooltip("Timeline seconds where the sunset begins. Before this the scene stays at full daylight.")]
-        public float sunsetStart = 27.38f;
+        public float sunsetStart = 30.958f;
+        [Tooltip("How far the sunset has already gone in the first sunset cut, so it shows from that cut on.")]
+        [Range(0, .5f)] public float sunsetFirstStep = .15f;
         [Tooltip("Timeline seconds where the sunset reaches its darkest.")]
         public float sunsetEnd = 59.67f;
         [Tooltip("Track whose clips mark the cuts.")]
@@ -36,6 +40,8 @@ namespace MakingOfWinter
         [Tooltip("The sunset stops deepening once this cut starts; after it only After Hold Darkening is added.")]
         public string holdCut = "Making_Of_Winter_21";
         [Range(0, .3f)] public float afterHoldDarkening = .04f;
+        [Tooltip("Cuts that carry on the light of the cut before them: the sunset does not step at their start.")]
+        public string[] continuousCuts = { "Making_Of_Winter_16" };
         [Tooltip("Per-cut colour relief, e.g. so skin in a close-up does not read as red.")]
         public CutTone[] cutTones;
         public Color neutralSun = new(1f, .88f, .8f);
@@ -67,6 +73,8 @@ namespace MakingOfWinter
         public VolumeProfile grade;
         public AnimationCurve postExposure = new(new Keyframe(0, .35f), new Keyframe(1, -.9f));
         public AnimationCurve whiteBalance = new(new Keyframe(0, -4), new Keyframe(1, 28));
+        [Tooltip("White balance tint over the sunset; positive leans magenta, so the warmth reads red rather than yellow.")]
+        public AnimationCurve whiteBalanceTint = new(new Keyframe(0, 0), new Keyframe(1, 0));
 
         [Header("Preview")]
         [Range(0, 1)] public float progress;
@@ -109,24 +117,29 @@ namespace MakingOfWinter
         {
             if (!isActiveAndEnabled)
                 return;
+            CutTone tone = default;
             if (sequence != null)
-                progress = Progress(sequence.time);
+            {
+                float sunset = Progress(sequence.time); // also reads the cuts ToneAt uses
+                tone = ToneAt(sequence.time);
+                progress = Mathf.Clamp01(sunset + tone.deepen);
+            }
             Evaluate(progress);
             if (sequence != null)
-                Neutralize(ToneAt(sequence.time));
+                Neutralize(tone.neutralize);
         }
 
-        private float ToneAt(double time)
+        private CutTone ToneAt(double time)
         {
             if (cutTones == null || cutTones.Length == 0)
-                return 0;
+                return default;
             var clip = cutClips.FirstOrDefault(c => time >= c.start && time < c.end);
             if (clip == null)
-                return 0;
+                return default;
             foreach (var tone in cutTones)
                 if (tone.cut == clip.displayName)
-                    return tone.neutralize;
-            return 0;
+                    return tone;
+            return default;
         }
 
         private void Neutralize(float amount)
@@ -136,7 +149,10 @@ namespace MakingOfWinter
             if (sun != null)
                 sun.color = Color.Lerp(sun.color, neutralSun, amount);
             if (grade != null && grade.TryGet<WhiteBalance>(out var balance))
+            {
                 balance.temperature.value = Mathf.Lerp(balance.temperature.value, 0, amount);
+                balance.tint.value = Mathf.Lerp(balance.tint.value, 0, amount);
+            }
         }
 
         private float Progress(double time)
@@ -163,9 +179,11 @@ namespace MakingOfWinter
 
         private float Curve(double time)
         {
+            if (time < sunsetStart - 1e-3)
+                return 0;
             if (sunsetEnd <= sunsetStart)
-                return time >= sunsetStart ? 1 : 0;
-            return Mathf.SmoothStep(0, 1, Mathf.InverseLerp(sunsetStart, sunsetEnd, (float)time));
+                return 1;
+            return Mathf.Lerp(sunsetFirstStep, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(sunsetStart, sunsetEnd, (float)time)));
         }
 
         private void CacheCuts()
@@ -174,7 +192,9 @@ namespace MakingOfWinter
             var track = timeline == null ? null : timeline.GetOutputTracks().FirstOrDefault(t => t.name == cutTrackName);
             var clips = track == null ? new List<TimelineClip>() : track.GetClips().ToList();
             // Re-read whenever clips move, so retiming the edit re-spaces the steps.
-            string layout = string.Join(",", clips.Select(c => c.start.ToString("F3") + "-" + c.end.ToString("F3")));
+            var continuous = continuousCuts ?? System.Array.Empty<string>();
+            string layout = string.Join(",", clips.Select(c => c.start.ToString("F3") + "-" + c.end.ToString("F3")))
+                + "|" + string.Join(",", continuous);
             if (timeline == cachedTimeline && layout == cachedLayout)
                 return;
             cachedTimeline = timeline;
@@ -187,6 +207,8 @@ namespace MakingOfWinter
             // A gap between takes is its own shot, so take ends count as cuts too; slivers belong to the shot before.
             var bounds = clips.SelectMany(c => new[] { c.start, c.end }).Where(t => t < sequence.duration - 1e-3)
                 .Select(t => System.Math.Round(t, 3)).Distinct().OrderBy(t => t).ToList();
+            var carried = clips.Where(c => continuous.Contains(c.displayName)).Select(c => System.Math.Round(c.start, 3)).ToList();
+            bounds.RemoveAll(t => t > 0 && carried.Contains(t));
             for (int i = 0; i < bounds.Count; i++)
             {
                 double next = i + 1 < bounds.Count ? bounds[i + 1] : sequence.duration;
@@ -236,6 +258,8 @@ namespace MakingOfWinter
                 {
                     balance.temperature.overrideState = true;
                     balance.temperature.value = whiteBalance.Evaluate(t);
+                    balance.tint.overrideState = true;
+                    balance.tint.value = whiteBalanceTint.Evaluate(t);
                 }
             }
         }

@@ -46,7 +46,8 @@ namespace MakingOfWinter
                     int frame = Mathf.RoundToInt(seconds * source.framesPerSecond);
                     if (clip.loop && source.frameCount > 1)
                         frame %= source.frameCount - 1;
-                    player.Sample(source, frame);
+                    player.Sample(source, frame, clip.source != null ? clip.source.smoothing : null);
+                    player.HideCoveredSkin(clip.source != null ? clip.source.coveredSkin : null);
                     player.ApplyPlacement(clip.placements, seconds);
                     player.ApplyActorControls();
                     player.SampleEnvironment();
