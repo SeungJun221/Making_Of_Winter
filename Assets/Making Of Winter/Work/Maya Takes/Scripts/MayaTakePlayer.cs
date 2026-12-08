@@ -56,6 +56,14 @@ namespace MakingOfWinter
 
         public GameObject VisibleTake => visibleTake;
 
+        public bool TryGetPlacementOrigin(string path, out Vector3 position, out Quaternion rotation)
+        {
+            bool found = placed.TryGetValue(path, out var state) && state.transform != null;
+            position = found ? state.position : default;
+            rotation = found ? state.rotation : Quaternion.identity;
+            return found;
+        }
+
         private void OnEnable()
         {
             ShowEditorPreview();

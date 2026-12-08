@@ -25,7 +25,7 @@ namespace MakingOfWinter
             playable.GetBehaviour().loop = loopPerformance;
             playable.GetBehaviour().reverse = reversePerformance;
             playable.GetBehaviour().reverseHoldFrames = reverseHoldFrames;
-            playable.GetBehaviour().placements = placements;
+            playable.GetBehaviour().source = this;
             return playable;
         }
     }
@@ -36,7 +36,9 @@ namespace MakingOfWinter
         public bool loop;
         public bool reverse;
         public int reverseHoldFrames;
-        public MayaPlacement[] placements;
+        public MayaTakePlayable source;
+        // Read live so placement edits and undo show without rebuilding the graph.
+        public MayaPlacement[] placements => source != null ? source.placements : null;
     }
 
     [Serializable]
