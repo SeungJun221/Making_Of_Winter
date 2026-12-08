@@ -52,6 +52,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Adorabeezle_Poly_Hair_blinn
+    second: {fileID: 2100000, guid: 379d25519a534db478e971e8318a4808, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Adorabeezle_Red_Beanie_blinn
     second: {fileID: 2100000, guid: d83288b75a15e2845be5e81a2d26f399, type: 2}
   - first:
