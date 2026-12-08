@@ -15,6 +15,7 @@ MonoBehaviour:
   layout: {fileID: 2329474201373324700, guid: 5ff402a8db26a714fa47ad9592197d20, type: 3}
   sampleFile: Making Of Winter/Making_Of_Winter_13_vanellope_running.mwframes
   containsMap: 0
+  hiddenMapSurfaces: []
   firstFrame: 0
-  frameCount: 26
+  frameCount: 112
   framesPerSecond: 24

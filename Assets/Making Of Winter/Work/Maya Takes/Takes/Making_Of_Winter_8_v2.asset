@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f956a9a8817c5f7419687a98ce4228af, type: 3}
+  m_Name: Making_Of_Winter_8_v2
+  m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakeAsset
+  layout: {fileID: 760156095871408812, guid: df601635b1fa0874a9a01e48da33d031, type: 3}
+  sampleFile: 
+  containsMap: 0
+  hiddenMapSurfaces: []
+  fbxActors:
+  - path: Vanellope:Group/Vanellope FBX
+    clip: {fileID: 1827226128182048838, guid: 5bdf16f692128664094236253ec5a392, type: 3}
+    isAdorabeezle: 0
+  - path: Adorabeezle:Group/Adorabeezle FBX
+    clip: {fileID: 1827226128182048838, guid: 47d36e1a2abbcd140b68f2a881ede2ec, type: 3}
+    isAdorabeezle: 1
+  firstFrame: 95
+  frameCount: 107
+  framesPerSecond: 24

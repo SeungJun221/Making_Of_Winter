@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f956a9a8817c5f7419687a98ce4228af, type: 3}
   m_Name: Making_Of_Winter_21
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaTakeAsset
-  layout: {fileID: 2537119538014815049, guid: 51a4df0b6e76f4245a3a217805d1d5b7, type: 3}
-  sampleFile: Making Of Winter/Making_Of_Winter_21.mwframes
+  layout: {fileID: 8055199129037770696, guid: b778cb8a5a8868d4fa259a7eb4bfc5e2, type: 3}
+  sampleFile: 
   containsMap: 0
-  hiddenMapSurfaces:
-  - index: 24
-    vertexCount: 25
+  hiddenMapSurfaces: []
+  fbxActors:
+  - path: Vanellope:Group/Vanellope FBX
+    clip: {fileID: 1827226128182048838, guid: 1149a41367a64ac4bbb628764d39279f, type: 3}
+    isAdorabeezle: 0
+  - path: Adorabeezle:Group/Adorabeezle FBX
+    clip: {fileID: 1827226128182048838, guid: 354aa6c9e5a1f3546afc2a8810efef15, type: 3}
+    isAdorabeezle: 1
   firstFrame: 1
   frameCount: 72
   framesPerSecond: 24

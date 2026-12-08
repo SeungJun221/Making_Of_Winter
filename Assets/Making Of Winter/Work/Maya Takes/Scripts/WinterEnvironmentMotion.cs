@@ -10,6 +10,7 @@ namespace MakingOfWinter
     {
         public PlayableDirector director;
         public MeshFilter snowfall;
+        public WinterSnowIndentations snowIndentations;
         public Transform lift;
         public Vector3[] cableLoop;
         public bool replaceForegroundSnow;
@@ -33,6 +34,8 @@ namespace MakingOfWinter
                 return;
             double seconds = director != null ? director.time : 0;
             SampleSnow((float)seconds);
+            if (snowIndentations != null)
+                snowIndentations.Sample((float)seconds);
             if (map != lastMap)
             {
                 HideReplacedGeometry(map);

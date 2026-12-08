@@ -38,6 +38,7 @@ namespace MakingOfWinter
         private byte[] compressedBytes;
         private byte[] sampleBytes;
         private Surface[] surfaces;
+        private (GameObject model, AnimationClip clip)[] fbxActors;
         private GameObject visibleTake;
         private PlayableGraph previewGraph;
         private bool previewingTimeline;
@@ -123,9 +124,18 @@ namespace MakingOfWinter
             RestoreActorControls();
             if (take != playing || visibleTake == null)
                 Open(take);
-            frame = Mathf.Clamp(frame, 0, frameOffsets.Length - 1);
+            frame = Mathf.Clamp(frame, 0, take.frameCount - 1);
             if (frame == lastFrame)
                 return;
+
+            if (fbxActors != null)
+            {
+                float seconds = frame / take.framesPerSecond;
+                foreach (var actor in fbxActors)
+                    actor.clip.SampleAnimation(actor.model, Mathf.Min(seconds, actor.clip.length));
+                lastFrame = frame;
+                return;
+            }
 
             sampleFile.Position = frameOffsets[frame];
             int packedLength = fileReader.ReadInt32();
@@ -180,6 +190,18 @@ namespace MakingOfWinter
             Clear();
             try
             {
+                visibleTake = Instantiate(take.layout, transform, false);
+                visibleTake.name = take.name;
+                visibleTake.hideFlags = HideFlags.DontSave;
+                if (fallbackMap != null && !independentMap)
+                    fallbackMap.SetActive(!take.containsMap);
+                if (take.fbxActors != null && take.fbxActors.Length > 0)
+                {
+                    LoadFbxActors(take);
+                    playing = take;
+                    return;
+                }
+
                 var path = Path.Combine(Application.streamingAssetsPath, take.sampleFile);
                 sampleFile = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
                 fileReader = new BinaryReader(sampleFile);
@@ -189,9 +211,6 @@ namespace MakingOfWinter
                 for (int index = 0; index < frameOffsets.Length; index++)
                     frameOffsets[index] = fileReader.ReadInt64();
 
-                visibleTake = Instantiate(take.layout, transform, false);
-                visibleTake.name = take.name;
-                visibleTake.hideFlags = HideFlags.DontSave;
                 var slots = visibleTake.GetComponentsInChildren<MayaSampleSurface>(true).OrderBy(item => item.index).ToArray();
                 var omitted = take.hiddenMapSurfaces ?? System.Array.Empty<MayaTakeAsset.HiddenMapSurface>();
                 surfaces = new Surface[slots.Length+omitted.Length];
@@ -217,8 +236,6 @@ namespace MakingOfWinter
                 }
                 if (surfaces.Any(item=>item.vertexCount==0))
                     throw new InvalidDataException($"Missing Maya frame slots in {take.name}");
-                if (fallbackMap != null && !independentMap)
-                    fallbackMap.SetActive(!take.containsMap);
                 if(editableCast!=null)
                     FindCastTargets(visibleTake.transform);
                 playing = take;
@@ -227,6 +244,27 @@ namespace MakingOfWinter
             {
                 Clear();
                 throw;
+            }
+        }
+
+        private void LoadFbxActors(MayaTakeAsset take)
+        {
+            fbxActors = new (GameObject, AnimationClip)[take.fbxActors.Length];
+            for (int index = 0; index < fbxActors.Length; index++)
+            {
+                var source = take.fbxActors[index];
+                var model = visibleTake.transform.Find(source.path);
+                if (model == null || model.parent == visibleTake.transform || source.clip == null)
+                    throw new InvalidDataException($"An FBX actor or clip is missing from {take.name}: {source.path}");
+                fbxActors[index] = (model.gameObject, source.clip);
+                if (editableCast == null)
+                    continue;
+                var control = source.isAdorabeezle ? editableCast.adorabeezle : editableCast.vanellope;
+                var root = model.parent;
+                castTargets.Add(new CastTarget
+                {
+                    node = root, actor = control, position = root.localPosition, rotation = root.localRotation,
+                });
             }
         }
 
@@ -253,6 +291,7 @@ namespace MakingOfWinter
             }
             visibleTake = null;
             surfaces = null;
+            fbxActors = null;
             placed.Clear();
             castTargets.Clear();
         }
