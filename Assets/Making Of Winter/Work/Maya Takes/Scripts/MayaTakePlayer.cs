@@ -39,6 +39,100 @@ namespace MakingOfWinter
         private byte[] sampleBytes;
         private Surface[] surfaces;
         private (GameObject model, AnimationClip clip)[] fbxActors;
+        private string[] fbxPaths;
+        private MayaActorTiming[] actorTiming;
+        private readonly Dictionary<int, ActorPose> firstPoses = new();
+
+        /// <summary>Per-character speed and looping for the FBX take about to be sampled.</summary>
+        public void SetActorTiming(MayaActorTiming[] timing)
+        {
+            if (timing == actorTiming)
+                return;
+            actorTiming = timing;
+            lastFrame = -1;
+        }
+
+        private void SampleActor(int index, float seconds, float framesPerSecond)
+        {
+            var (model, clip) = fbxActors[index];
+            MayaActorTiming timing = default;
+            bool timed = false;
+            if (actorTiming != null && fbxPaths != null)
+                foreach (var candidate in actorTiming)
+                    if (!string.IsNullOrEmpty(candidate.actor) && fbxPaths[index].Contains(candidate.actor))
+                    {
+                        timing = candidate;
+                        timed = true;
+                        break;
+                    }
+            if (!timed)
+            {
+                clip.SampleAnimation(model, Mathf.Min(seconds, clip.length));
+                return;
+            }
+            float frame = seconds * framesPerSecond * Mathf.Max(timing.speed, .01f);
+            if (!timing.loop)
+            {
+                clip.SampleAnimation(model, Mathf.Min(frame / framesPerSecond, clip.length));
+                return;
+            }
+            float end = Mathf.Min(timing.loopEnd, clip.length * framesPerSecond);
+            frame = Mathf.Repeat(frame, end);
+            clip.SampleAnimation(model, frame / framesPerSecond);
+            float fade = Mathf.Min(timing.crossfade, end * .5f);
+            if (fade <= 0 || frame < end - fade)
+                return;
+            // Ease into the first pose over the loop's last frames, so it starts again without a jump.
+            if (!firstPoses.TryGetValue(index, out var first))
+            {
+                var current = ActorPose.Capture(model);
+                clip.SampleAnimation(model, 0);
+                firstPoses[index] = first = ActorPose.Capture(model);
+                current.Apply(model, null, 0);
+            }
+            float weight = Mathf.SmoothStep(0, 1, (frame - (end - fade)) / fade);
+            ActorPose.Capture(model).Apply(model, first, weight);
+        }
+
+        // The local transforms and blend shape weights of one character.
+        private sealed class ActorPose
+        {
+            private Transform[] nodes;
+            private Vector3[] positions;
+            private Quaternion[] rotations;
+            private Vector3[] scales;
+            private SkinnedMeshRenderer[] skins;
+            private float[][] weights;
+
+            public static ActorPose Capture(GameObject model)
+            {
+                var pose = new ActorPose { nodes = model.GetComponentsInChildren<Transform>(), skins = model.GetComponentsInChildren<SkinnedMeshRenderer>() };
+                pose.positions = pose.nodes.Select(n => n.localPosition).ToArray();
+                pose.rotations = pose.nodes.Select(n => n.localRotation).ToArray();
+                pose.scales = pose.nodes.Select(n => n.localScale).ToArray();
+                pose.weights = pose.skins.Select(s => Enumerable.Range(0, s.sharedMesh != null ? s.sharedMesh.blendShapeCount : 0)
+                    .Select(s.GetBlendShapeWeight).ToArray()).ToArray();
+                return pose;
+            }
+
+            // Sets this pose, blended toward other by weight.
+            public void Apply(GameObject model, ActorPose other, float weight)
+            {
+                for (int i = 0; i < nodes.Length; i++)
+                {
+                    bool blend = other != null && i < other.nodes.Length;
+                    nodes[i].localPosition = blend ? Vector3.Lerp(positions[i], other.positions[i], weight) : positions[i];
+                    nodes[i].localRotation = blend ? Quaternion.Slerp(rotations[i], other.rotations[i], weight) : rotations[i];
+                    nodes[i].localScale = blend ? Vector3.Lerp(scales[i], other.scales[i], weight) : scales[i];
+                }
+                for (int s = 0; s < skins.Length; s++)
+                    for (int w = 0; w < weights[s].Length; w++)
+                    {
+                        bool blend = other != null && s < other.weights.Length && w < other.weights[s].Length;
+                        skins[s].SetBlendShapeWeight(w, blend ? Mathf.Lerp(weights[s][w], other.weights[s][w], weight) : weights[s][w]);
+                    }
+            }
+        }
         private GameObject visibleTake;
         private PlayableGraph previewGraph;
         private bool previewingTimeline;
@@ -51,6 +145,11 @@ namespace MakingOfWinter
         private readonly Dictionary<int, DecodedFrame> decodedFrames = new();
         private readonly HashSet<string> coveredSkin = new();
         private bool scalpsTrimmed;
+        // How far over a scalp (a fraction of its size) hair still counts as covering it.
+        private const float ScalpCoverReach = .35f;
+        // How far each scalp is sunk into the head (a fraction of its size), so hair that brushes it in motion stays in front.
+        public static float ScalpSinkOfSize = .01f;
+        private float[] scalpSink;
         private readonly List<Mesh> trimmedMeshes = new();
         private readonly Dictionary<string, (Transform transform, Vector3 position, Quaternion rotation)> placed = new();
         private readonly List<CastTarget> castTargets = new();
@@ -152,8 +251,13 @@ namespace MakingOfWinter
             if (fbxActors != null)
             {
                 float seconds = frame / take.framesPerSecond;
-                foreach (var actor in fbxActors)
-                    actor.clip.SampleAnimation(actor.model, Mathf.Min(seconds, actor.clip.length));
+                for (int index = 0; index < fbxActors.Length; index++)
+                    SampleActor(index, seconds, take.framesPerSecond);
+                if (!scalpsTrimmed)
+                {
+                    scalpsTrimmed = true;
+                    TrimBareFbxScalps();
+                }
                 lastFrame = frame;
                 return;
             }
@@ -179,6 +283,11 @@ namespace MakingOfWinter
                 Decode(take, frame, surfaces.Select(s => s.vertices).ToArray(), surfaces.Select(s => s.normals).ToArray(), shown);
                 Prefetch(take, frame, smoothing);
             }
+            if (!scalpsTrimmed)
+            {
+                scalpsTrimmed = true;
+                TrimBareScalps();
+            }
             for (int index = 0; index < surfaces.Length; index++)
             {
                 var surface = surfaces[index];
@@ -186,14 +295,11 @@ namespace MakingOfWinter
                     surface.renderer.enabled = shown[index] && !surface.excludeFromRender;
                 if (!shown[index] || surface.excludeFromRender)
                     continue;
+                if (scalpSink != null && scalpSink[index] > 0)
+                    Sink(surface.vertices, surface.normals, scalpSink[index]);
                 surface.mesh.SetVertices(surface.vertices);
                 surface.mesh.SetNormals(surface.normals);
                 surface.mesh.RecalculateBounds();
-            }
-            if (!scalpsTrimmed)
-            {
-                scalpsTrimmed = true;
-                TrimBareScalps();
             }
             lastFrame = frame;
             lastSmoothing = amount;
@@ -222,6 +328,16 @@ namespace MakingOfWinter
         /// Drops the skin triangles that clothes cover on the take's first frame, so the skin cannot poke through
         /// them later in the take. Skin counts as covered where a short ray out along its normal hits the clothes.
         /// </summary>
+        /// <summary>Hides or shows every scalp of the visible take.</summary>
+        public void HideScalps(bool hide)
+        {
+            if (visibleTake == null)
+                return;
+            foreach (var renderer in visibleTake.GetComponentsInChildren<Renderer>(true))
+                if (renderer.name.IndexOf("scalp", System.StringComparison.OrdinalIgnoreCase) >= 0 && renderer.forceRenderingOff != hide)
+                    renderer.forceRenderingOff = hide;
+        }
+
         public void HideCoveredSkin(MayaCoveredSkin[] coverings)
         {
             if (coverings == null || coverings.Length == 0 || visibleTake == null || playing == null)
@@ -234,12 +350,20 @@ namespace MakingOfWinter
                 var clothes = (covering.clothes ?? System.Array.Empty<string>()).Select(Find<SkinnedMeshRenderer>).Where(c => c != null).ToArray();
                 if (skin == null || skin.sharedMesh == null || clothes.Length == 0)
                     continue;
-                int current = Mathf.Max(lastFrame, 0);
-                SampleFbx(0);
-                var trimmed = TrimCovered(skin, clothes, covering.reach);
-                SampleFbx(current);
-                if (trimmed == null)
+                string key = playing.name + "|covered|" + covering.skin + "|" + covering.reach;
+                if (!TryMarks(key, out var covered))
+                {
+                    int current = Mathf.Max(lastFrame, 0);
+                    SampleFbx(0);
+                    bareMarks[key] = covered = CoveredSkin(skin, clothes, covering.reach);
+                    SampleFbx(current);
+                }
+                if (covered == null)
                     continue;
+                var trimmed = Object.Instantiate(skin.sharedMesh);
+                trimmed.name = skin.sharedMesh.name + " (covered skin hidden)";
+                trimmed.hideFlags = HideFlags.DontSave;
+                DropTriangles(trimmed, covered);
                 trimmedMeshes.Add(trimmed);
                 skin.sharedMesh = trimmed;
             }
@@ -259,7 +383,8 @@ namespace MakingOfWinter
                 actor.clip.SampleAnimation(actor.model, Mathf.Min(frame / playing.framesPerSecond, actor.clip.length));
         }
 
-        private static Mesh TrimCovered(SkinnedMeshRenderer skin, SkinnedMeshRenderer[] clothes, float reach)
+        // Which skin vertices the clothes cover, or null when none are.
+        private static bool[] CoveredSkin(SkinnedMeshRenderer skin, SkinnedMeshRenderer[] clothes, float reach)
         {
             var baked = new Mesh();
             try
@@ -287,13 +412,7 @@ namespace MakingOfWinter
                     directions[v] = skinToWorld.MultiplyVector(normals[v]).normalized;
                 }
                 var covered = Covered(points, directions, corners, reach, out int coveredCount);
-                if (coveredCount == 0)
-                    return null;
-                var trimmed = Object.Instantiate(skin.sharedMesh);
-                trimmed.name = skin.sharedMesh.name + " (covered skin hidden)";
-                trimmed.hideFlags = HideFlags.DontSave;
-                DropTriangles(trimmed, covered);
-                return trimmed;
+                return coveredCount == 0 ? null : covered;
             }
             finally
             {
@@ -302,48 +421,74 @@ namespace MakingOfWinter
         }
 
         /// <summary>Marks the points whose ray out along its direction meets one of the triangles within reach.</summary>
-        private static bool[] Covered(Vector3[] points, Vector3[] directions, List<Vector3> corners, float reach, out int count)
+        private static bool[] Covered(Vector3[] points, Vector3[] directions, List<Vector3> corners, float reach, out int count,
+            List<Vector2> cornerUvs = null, List<AlphaMap> triangleAlpha = null)
         {
-            // Bucket the triangles by the cells their corners fall in, so each ray only tests nearby ones.
-            float cell = Mathf.Max(reach, 1e-3f);
+            // Bucket the triangles by the cells their corners fall in, so each ray only tests the ones along its path.
+            float cell = Mathf.Max(reach * .25f, 1e-4f);
             var grid = new Dictionary<Vector3Int, List<int>>();
             for (int t = 0; t < corners.Count; t += 3)
             {
-                var seen = new HashSet<Vector3Int>();
-                for (int k = 0; k < 3; k++)
-                {
-                    var key = Cell(corners[t + k], cell);
-                    if (!seen.Add(key))
-                        continue;
-                    if (!grid.TryGetValue(key, out var list))
-                        grid[key] = list = new List<int>();
-                    list.Add(t);
-                }
+                var a = Cell(corners[t], cell);
+                var b = Cell(corners[t + 1], cell);
+                var c = Cell(corners[t + 2], cell);
+                Add(grid, a, t);
+                if (b != a)
+                    Add(grid, b, t);
+                if (c != a && c != b)
+                    Add(grid, c, t);
             }
+            var tested = new int[corners.Count / 3];
+            var keys = new HashSet<Vector3Int>();
             var covered = new bool[points.Length];
             count = 0;
+            float length = reach * 1.1f;
+            int steps = Mathf.CeilToInt(length / cell) + 1;
             for (int v = 0; v < points.Length; v++)
             {
                 var direction = directions[v];
                 // Start a little inside, so a cover lying right on the surface still counts.
                 var origin = points[v] - direction * (reach * .1f);
-                var near = Cell(origin + direction * (reach * .5f), cell);
-                for (int x = -1; x <= 1 && !covered[v]; x++)
-                for (int y = -1; y <= 1 && !covered[v]; y++)
-                for (int z = -1; z <= 1 && !covered[v]; z++)
+                keys.Clear();
+                for (int step = 0; step <= steps; step++)
                 {
-                    if (!grid.TryGetValue(near + new Vector3Int(x, y, z), out var list))
+                    var center = Cell(origin + direction * Mathf.Min(step * cell, length), cell);
+                    for (int x = -1; x <= 1; x++)
+                    for (int y = -1; y <= 1; y++)
+                    for (int z = -1; z <= 1; z++)
+                        keys.Add(center + new Vector3Int(x, y, z));
+                }
+                foreach (var key in keys)
+                {
+                    if (!grid.TryGetValue(key, out var list))
                         continue;
                     foreach (int t in list)
-                        if (Hits(origin, direction, reach * 1.1f, corners[t], corners[t + 1], corners[t + 2]))
+                    {
+                        if (tested[t / 3] == v + 1)
+                            continue;
+                        tested[t / 3] = v + 1;
+                        if (Hits(origin, direction, length, corners[t], corners[t + 1], corners[t + 2], out float u, out float w) &&
+                            Solid(t, u, w, cornerUvs, triangleAlpha))
                         {
                             covered[v] = true;
-                            count++;
                             break;
                         }
+                    }
+                    if (covered[v])
+                    {
+                        count++;
+                        break;
+                    }
                 }
             }
             return covered;
+        }
+
+        private static void Add(Dictionary<Vector3Int, List<int>> grid, Vector3Int key, int triangle)
+        {
+            if (!grid.TryGetValue(key, out var list))
+                grid[key] = list = new List<int>();
+            list.Add(triangle);
         }
 
         // Removes every triangle with at least the given number of its corners marked.
@@ -378,8 +523,27 @@ namespace MakingOfWinter
                 if (scalp.renderer == null || scalp.vertices == null || !shown[index] ||
                     scalp.renderer.name.IndexOf("scalp", System.StringComparison.OrdinalIgnoreCase) < 0)
                     continue;
+                string key = playing.name + "|bare|" + scalp.renderer.name;
+                if (!TryMarks(key, out var bare))
+                    bareMarks[key] = bare = BareScalp(index);
+                if (bare == null)
+                    continue;
+                // Any corner out from under the hair is enough: those edge triangles stick out past the strands as dark shards.
+                DropTriangles(scalp.mesh, bare, 1);
+                scalpSink ??= new float[surfaces.Length];
+                scalpSink[index] = scalp.mesh.bounds.size.magnitude * ScalpSinkOfSize;
+            }
+        }
+
+        // Which vertices of scalp surface index have no hair over them, or null without hair to measure by.
+        private bool[] BareScalp(int index)
+        {
+            {
+                var scalp = surfaces[index];
                 string character = scalp.renderer.name.Split(':')[0];
                 var corners = new List<Vector3>();
+                var cornerUvs = new List<Vector2>();
+                var triangleAlpha = new List<AlphaMap>();
                 for (int other = 0; other < surfaces.Length; other++)
                 {
                     var hair = surfaces[other];
@@ -388,12 +552,10 @@ namespace MakingOfWinter
                         hair.renderer.name.IndexOf("hair", System.StringComparison.OrdinalIgnoreCase) < 0)
                         continue;
                     var toWorld = hair.renderer.transform.localToWorldMatrix;
-                    var triangles = hair.mesh.triangles;
-                    for (int i = 0; i < triangles.Length; i++)
-                        corners.Add(toWorld.MultiplyPoint3x4(hair.vertices[triangles[i]]));
+                    AddCover(hair.mesh, hair.vertices, toWorld, hair.renderer.sharedMaterials, corners, cornerUvs, triangleAlpha);
                 }
                 if (corners.Count == 0)
-                    continue;
+                    return null;
                 var scalpToWorld = scalp.renderer.transform.localToWorldMatrix;
                 var points = new Vector3[scalp.vertices.Length];
                 var directions = new Vector3[scalp.vertices.Length];
@@ -402,21 +564,225 @@ namespace MakingOfWinter
                     points[v] = scalpToWorld.MultiplyPoint3x4(scalp.vertices[v]);
                     directions[v] = scalpToWorld.MultiplyVector(scalp.normals[v]).normalized;
                 }
-                float reach = scalp.mesh.bounds.size.magnitude * scalpToWorld.lossyScale.x * .35f;
-                var underHair = Covered(points, directions, corners, reach, out _);
+                float reach = scalp.mesh.bounds.size.magnitude * scalpToWorld.lossyScale.x * ScalpCoverReach;
+                var underHair = Covered(points, directions, corners, reach, out _, cornerUvs, triangleAlpha);
                 for (int v = 0; v < underHair.Length; v++)
                     underHair[v] = !underHair[v];
-                // Any corner out from under the hair is enough: those edge triangles stick out past the strands as dark shards.
-                DropTriangles(scalp.mesh, underHair, 1);
+                return underHair;
             }
+        }
+
+        /// <summary>The same as TrimBareScalps, for the skinned scalps of FBX takes, measured on the current frame.</summary>
+        private void TrimBareFbxScalps()
+        {
+            var skinned = visibleTake.GetComponentsInChildren<SkinnedMeshRenderer>();
+            var baked = new Mesh();
+            try
+            {
+                foreach (var scalp in skinned)
+                {
+                    if (scalp.sharedMesh == null || scalp.name.IndexOf("scalp", System.StringComparison.OrdinalIgnoreCase) < 0)
+                        continue;
+                    string key = playing.name + "|bare|" + scalp.name;
+                    if (!TryMarks(key, out var bare))
+                        bareMarks[key] = bare = BareFbxScalp(scalp, skinned, baked);
+                    if (bare == null)
+                        continue;
+                    var trimmed = Object.Instantiate(scalp.sharedMesh);
+                    trimmed.name = scalp.sharedMesh.name + " (bare scalp hidden)";
+                    trimmed.hideFlags = HideFlags.DontSave;
+                    DropTriangles(trimmed, bare, 1);
+                    var restVertices = trimmed.vertices;
+                    Sink(restVertices, trimmed.normals, trimmed.bounds.size.magnitude * ScalpSinkOfSize);
+                    trimmed.SetVertices(restVertices);
+                    trimmedMeshes.Add(trimmed);
+                    scalp.sharedMesh = trimmed;
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(baked);
+            }
+        }
+
+        private bool[] BareFbxScalp(SkinnedMeshRenderer scalp, SkinnedMeshRenderer[] skinned, Mesh baked)
+        {
+            {
+                {
+                    string character = scalp.name.Split(':')[0];
+                    var corners = new List<Vector3>();
+                    var cornerUvs = new List<Vector2>();
+                    var triangleAlpha = new List<AlphaMap>();
+                    foreach (var hair in skinned)
+                    {
+                        if (hair == scalp || !hair.name.StartsWith(character + ":", System.StringComparison.Ordinal) ||
+                            hair.name.IndexOf("hair", System.StringComparison.OrdinalIgnoreCase) < 0)
+                            continue;
+                        hair.BakeMesh(baked, true);
+                        var hairToWorld = Matrix4x4.TRS(hair.transform.position, hair.transform.rotation, Vector3.one);
+                        AddCover(baked, baked.vertices, hairToWorld, hair.sharedMaterials, corners, cornerUvs, triangleAlpha);
+                    }
+                    if (corners.Count == 0)
+                        return null;
+                    scalp.BakeMesh(baked, true);
+                    var toWorld = Matrix4x4.TRS(scalp.transform.position, scalp.transform.rotation, Vector3.one);
+                    var vertices = baked.vertices;
+                    var normals = baked.normals;
+                    var points = new Vector3[vertices.Length];
+                    var directions = new Vector3[vertices.Length];
+                    for (int v = 0; v < vertices.Length; v++)
+                    {
+                        points[v] = toWorld.MultiplyPoint3x4(vertices[v]);
+                        directions[v] = toWorld.MultiplyVector(normals[v]).normalized;
+                    }
+                    baked.RecalculateBounds(); // BakeMesh leaves the bounds empty
+                    var underHair = Covered(points, directions, corners, baked.bounds.size.magnitude * ScalpCoverReach, out _, cornerUvs, triangleAlpha);
+                    for (int v = 0; v < underHair.Length; v++)
+                        underHair[v] = !underHair[v];
+                    return underHair;
+                }
+            }
+        }
+
+        // Adds a cover's triangles in world space, with their UVs and the cutout of their material.
+        private void AddCover(Mesh mesh, Vector3[] vertices, Matrix4x4 toWorld, Material[] materials,
+            List<Vector3> corners, List<Vector2> cornerUvs, List<AlphaMap> triangleAlpha)
+        {
+            var uvs = new List<Vector2>();
+            mesh.GetUVs(0, uvs);
+            for (int sub = 0; sub < mesh.subMeshCount; sub++)
+            {
+                var alpha = uvs.Count == vertices.Length && sub < materials.Length ? CutoutOf(materials[sub]) : null;
+                var triangles = mesh.GetTriangles(sub);
+                for (int i = 0; i < triangles.Length; i++)
+                {
+                    corners.Add(toWorld.MultiplyPoint3x4(vertices[triangles[i]]));
+                    cornerUvs.Add(uvs.Count == vertices.Length ? uvs[triangles[i]] : Vector2.zero);
+                    if (i % 3 == 0)
+                        triangleAlpha.Add(alpha);
+                }
+            }
+        }
+
+        private readonly Dictionary<Material, AlphaMap> cutouts = new();
+        // Vertex marks measured once per take and surface, so opening a take again does not stall playback.
+        private static readonly Dictionary<string, bool[]> bareMarks = new();
+        private static bool measureOnly;
+
+        [Tooltip("Trims measured ahead in the editor (Making Of Winter ▸ Bake Take Trims), so playback never measures them.")]
+        public MayaTrimBake trimBake;
+
+        // Marks from this session, then from the bake; measuring is only the fallback for a take that was never baked.
+        private bool TryMarks(string key, out bool[] marks)
+        {
+            if (bareMarks.TryGetValue(key, out marks))
+                return true;
+            if (!measureOnly && trimBake != null)
+                foreach (var entry in trimBake.entries)
+                    if (entry.key == key)
+                    {
+                        marks = entry.trims ? entry.marks : null;
+                        bareMarks[key] = marks;
+                        return true;
+                    }
+            return false;
+        }
+
+        /// <summary>Forgets every mark; with measureOnly, the bake is ignored too until called again without it.</summary>
+        public static void ForgetMarks(bool measureOnly)
+        {
+            bareMarks.Clear();
+            MayaTakePlayer.measureOnly = measureOnly;
+        }
+
+        public static IReadOnlyDictionary<string, bool[]> MeasuredMarks() => bareMarks;
+
+        // The alpha a cutout material clips by, read back from the GPU so the texture need not be readable. Null when the material is solid.
+        private AlphaMap CutoutOf(Material material)
+        {
+            if (material == null)
+                return null;
+            if (cutouts.TryGetValue(material, out var map))
+                return map;
+            Texture texture = material.HasProperty("_BaseMap") ? material.GetTexture("_BaseMap") : null;
+            bool clips = material.HasProperty("_AlphaClip") && material.GetFloat("_AlphaClip") > .5f;
+            if (texture != null && clips)
+            {
+                int width = Mathf.Min(texture.width, 1024), height = Mathf.Min(texture.height, 1024);
+                var target = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+                var previous = RenderTexture.active;
+                Graphics.Blit(texture, target);
+                RenderTexture.active = target;
+                var copy = new Texture2D(width, height, TextureFormat.RGBA32, false, true);
+                copy.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                map = new AlphaMap
+                {
+                    pixels = copy.GetPixels32(), width = width, height = height,
+                    cutoff = material.HasProperty("_Cutoff") ? material.GetFloat("_Cutoff") : .5f,
+                    scale = material.GetTextureScale("_BaseMap"), offset = material.GetTextureOffset("_BaseMap"),
+                };
+                Object.DestroyImmediate(copy);
+            }
+            cutouts[material] = map;
+            return map;
+        }
+
+        private sealed class AlphaMap
+        {
+            public Color32[] pixels;
+            public int width, height;
+            public float cutoff;
+            public Vector2 scale, offset;
+
+            // Dense enough around uv that the gaps between strands are small; a lone strand does not hide what is under it.
+            public bool Opaque(Vector2 uv)
+            {
+                uv = uv * scale + offset;
+                int cx = (int)(Mathf.Repeat(uv.x, 1) * width), cy = (int)(Mathf.Repeat(uv.y, 1) * height);
+                int radius = Mathf.Max(1, Mathf.Min(width, height) / 128);
+                int solid = 0, total = 0;
+                for (int dy = -radius; dy <= radius; dy++)
+                for (int dx = -radius; dx <= radius; dx++)
+                {
+                    int x = ((cx + dx) % width + width) % width, y = ((cy + dy) % height + height) % height;
+                    total++;
+                    if (pixels[y * width + x].a / 255f >= cutoff)
+                        solid++;
+                }
+                return solid >= total * DenseHair;
+            }
+
+            private const float DenseHair = .6f;
+        }
+
+        private static void Sink(Vector3[] vertices, Vector3[] normals, float distance)
+        {
+            for (int v = 0; v < vertices.Length; v++)
+                vertices[v] -= normals[v] * distance;
         }
 
         private static Vector3Int Cell(Vector3 point, float size) =>
             new(Mathf.FloorToInt(point.x / size), Mathf.FloorToInt(point.y / size), Mathf.FloorToInt(point.z / size));
 
-        // Möller–Trumbore, either side of the triangle.
-        private static bool Hits(Vector3 origin, Vector3 direction, float length, Vector3 a, Vector3 b, Vector3 c)
+        // Whether the cover is drawn where the ray met triangle t, so a hair card counts only where a strand is.
+        private static bool Solid(int t, float u, float w, List<Vector2> cornerUvs, List<AlphaMap> triangleAlpha)
         {
+            var alpha = triangleAlpha?[t / 3];
+            if (alpha == null || cornerUvs == null)
+                return true;
+            var uv = cornerUvs[t] * (1 - u - w) + cornerUvs[t + 1] * u + cornerUvs[t + 2] * w;
+            return alpha.Opaque(uv);
+        }
+
+        private static bool Hits(Vector3 origin, Vector3 direction, float length, Vector3 a, Vector3 b, Vector3 c) =>
+            Hits(origin, direction, length, a, b, c, out _, out _);
+
+        // Möller–Trumbore, either side of the triangle.
+        private static bool Hits(Vector3 origin, Vector3 direction, float length, Vector3 a, Vector3 b, Vector3 c, out float u, out float w)
+        {
+            u = w = 0;
             var ab = b - a;
             var ac = c - a;
             var p = Vector3.Cross(direction, ac);
@@ -425,11 +791,11 @@ namespace MakingOfWinter
                 return false;
             float inverse = 1 / det;
             var s = origin - a;
-            float u = Vector3.Dot(s, p) * inverse;
+            u = Vector3.Dot(s, p) * inverse;
             if (u < 0 || u > 1)
                 return false;
             var q = Vector3.Cross(s, ab);
-            float w = Vector3.Dot(direction, q) * inverse;
+            w = Vector3.Dot(direction, q) * inverse;
             if (w < 0 || u + w > 1)
                 return false;
             float distance = Vector3.Dot(ac, q) * inverse;
@@ -653,6 +1019,8 @@ namespace MakingOfWinter
         private void LoadFbxActors(MayaTakeAsset take)
         {
             fbxActors = new (GameObject, AnimationClip)[take.fbxActors.Length];
+            fbxPaths = new string[take.fbxActors.Length];
+            firstPoses.Clear();
             for (int index = 0; index < fbxActors.Length; index++)
             {
                 var source = take.fbxActors[index];
@@ -660,6 +1028,7 @@ namespace MakingOfWinter
                 if (model == null || model.parent == visibleTake.transform || source.clip == null)
                     throw new InvalidDataException($"An FBX actor or clip is missing from {take.name}: {source.path}");
                 fbxActors[index] = (model.gameObject, source.clip);
+                fbxPaths[index] = source.path;
                 if (editableCast == null)
                     continue;
                 var control = source.isAdorabeezle ? editableCast.adorabeezle : editableCast.vanellope;
@@ -700,6 +1069,8 @@ namespace MakingOfWinter
             decodedFrames.Clear();
             coveredSkin.Clear();
             scalpsTrimmed = false;
+            scalpSink = null;
+            cutouts.Clear();
             foreach (var mesh in trimmedMeshes)
                 if (mesh != null)
                     Delete(mesh);

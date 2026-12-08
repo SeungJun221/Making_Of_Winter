@@ -65,6 +65,10 @@ namespace MakingOfWinter
         public Gradient skyTint;
         public AnimationCurve skyExposure = new(new Keyframe(0, 1.5f), new Keyframe(1, .45f));
         public AnimationCurve atmosphereThickness = new(new Keyframe(0, .8f), new Keyframe(1, 2.2f));
+        [Tooltip("For a painted sky (Making Of Winter/Sunset Sky Blend): 0 day, 1 sunset, 2 dusk, over the sunset.")]
+        public AnimationCurve paintedSkyBlend = new(new Keyframe(0, 0), new Keyframe(.55f, 1), new Keyframe(1, 1.7f));
+        [Tooltip("For a painted sky: brightness over the sunset, so the sky darkens with the scene.")]
+        public AnimationCurve paintedSkyExposure = new(new Keyframe(0, 1), new Keyframe(.55f, .95f), new Keyframe(1, .6f));
         [Tooltip("Falling snow is unlit, so it is tinted to sit inside the light.")]
         public Material snow;
         public Gradient snowTint;
@@ -164,7 +168,8 @@ namespace MakingOfWinter
             double start = cutStarts[cut];
             double end = cut + 1 < cutStarts.Count ? cutStarts[cut + 1] : sequence.duration;
             float within = end > start ? (float)((time - start) / (end - start)) : 0;
-            return Mathf.Lerp(Sunset(start), Sunset(end), driftWithinCut * Mathf.Clamp01(within));
+            // Centred on the middle of the cut, so each cut sits halfway between its neighbours and the steps stay even.
+            return Sunset(start + (end - start) * (.5 + driftWithinCut * (Mathf.Clamp01(within) - .5)));
         }
 
         private float Sunset(double time)
@@ -240,7 +245,12 @@ namespace MakingOfWinter
             if (snow != null && snowTint != null)
                 snow.SetColor("_Tint", snowTint.Evaluate(t));
 
-            if (sky != null)
+            if (sky != null && sky.HasProperty("_Blend"))
+            {
+                sky.SetFloat("_Blend", paintedSkyBlend.Evaluate(t));
+                sky.SetFloat("_Exposure", paintedSkyExposure.Evaluate(t));
+            }
+            else if (sky != null)
             {
                 sky.SetColor("_SkyTint", skyTint.Evaluate(t));
                 sky.SetFloat("_Exposure", skyExposure.Evaluate(t));

@@ -17,6 +17,10 @@ namespace MakingOfWinter
         public MayaSmoothing[] smoothing;
         [Tooltip("Skin hidden where clothes cover it on the take's first frame, so it cannot poke through them later.")]
         public MayaCoveredSkin[] coveredSkin;
+        [Tooltip("Hide the characters' scalps in this take, so skin shows where the hair is thin instead of the dark scalp.")]
+        public bool hideScalps;
+        [Tooltip("Per-character speed and looping inside this take (FBX takes), e.g. to quicken one character's motion.")]
+        public MayaActorTiming[] actorTiming;
 
         public ClipCaps clipCaps => ClipCaps.ClipIn | ClipCaps.SpeedMultiplier | (loopPerformance ? ClipCaps.Looping : ClipCaps.None);
 
@@ -53,6 +57,20 @@ namespace MakingOfWinter
         public int to;
         [Tooltip("How many frames on each side are blended in.")]
         [Min(1)] public int radius;
+    }
+
+    [Serializable]
+    public struct MayaActorTiming
+    {
+        [Tooltip("Part of the FBX actor's path, e.g. Vanellope.")]
+        public string actor;
+        [Tooltip("Speed on top of the clip's own speed.")]
+        [Min(.01f)] public float speed;
+        [Tooltip("Loop the actor's motion from frame 0 to Loop End.")]
+        public bool loop;
+        [Min(1)] public int loopEnd;
+        [Tooltip("Frames before Loop End that ease into the first pose, so the loop does not jump.")]
+        [Min(0)] public int crossfade;
     }
 
     [Serializable]
