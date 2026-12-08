@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MakingOfWinter
 {
-    [RequireComponent(typeof(MeshFilter))]
+    [ExecuteAlways, RequireComponent(typeof(MeshFilter))]
     public sealed class WinterSnowIndentations : MonoBehaviour
     {
         [Serializable]
@@ -37,6 +37,8 @@ namespace MakingOfWinter
         {
             if (!isActiveAndEnabled || baseMesh == null || indentations == null || indentations.Length == 0)
                 return;
+            if (surface == null)
+                surface = GetComponent<MeshFilter>();
             if (growth == null || growth.Length != indentations.Length)
                 growth = new float[indentations.Length];
             bool changed = false;
