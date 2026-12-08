@@ -55,6 +55,7 @@ namespace MakingOfWinter
         }
 
         public GameObject VisibleTake => visibleTake;
+        public MayaTakePlayable ActiveTimelineClip { get; private set; }
 
         private void OnEnable()
         {
@@ -117,13 +118,13 @@ namespace MakingOfWinter
             environment.Sample(fallbackMap != null && fallbackMap.activeSelf ? fallbackMap : visibleTake);
         }
 
-        public void Sample(MayaTakeAsset take, int frame)
+        public void Sample(MayaTakeAsset take, int frame, MayaTakePlayable timelineClip = null)
         {
             if (take == null || take.layout == null || take.frameCount == 0)
                 return;
             RestoreActorControls();
-            if (take != playing || visibleTake == null)
-                Open(take);
+            if (take != playing || visibleTake == null || timelineClip != ActiveTimelineClip)
+                Open(take, timelineClip);
             frame = Mathf.Clamp(frame, 0, take.frameCount - 1);
             if (frame == lastFrame)
                 return;
@@ -133,6 +134,9 @@ namespace MakingOfWinter
                 float seconds = frame / take.framesPerSecond;
                 foreach (var actor in fbxActors)
                     actor.clip.SampleAnimation(actor.model, Mathf.Min(seconds, actor.clip.length));
+            }
+            if (sampleFile == null)
+            {
                 lastFrame = frame;
                 return;
             }
@@ -185,7 +189,7 @@ namespace MakingOfWinter
             lastFrame = frame;
         }
 
-        private void Open(MayaTakeAsset take)
+        private void Open(MayaTakeAsset take, MayaTakePlayable timelineClip)
         {
             Clear();
             try
@@ -193,11 +197,18 @@ namespace MakingOfWinter
                 visibleTake = Instantiate(take.layout, transform, false);
                 visibleTake.name = take.name;
                 visibleTake.hideFlags = HideFlags.DontSave;
+                ActiveTimelineClip = timelineClip;
+                RefreshTimelineMaterials();
                 if (fallbackMap != null && !independentMap)
                     fallbackMap.SetActive(!take.containsMap);
-                if (take.fbxActors != null && take.fbxActors.Length > 0)
+                bool hasCache = !string.IsNullOrEmpty(take.sampleFile);
+                bool hasFbxActors = take.fbxActors is { Length: > 0 };
+                if (hasFbxActors)
+                    LoadFbxActors(take, registerCastTargets: !hasCache);
+                if (!hasCache)
                 {
-                    LoadFbxActors(take);
+                    if (!hasFbxActors)
+                        throw new InvalidDataException($"No animation source is assigned to {take.name}");
                     playing = take;
                     return;
                 }
@@ -247,7 +258,34 @@ namespace MakingOfWinter
             }
         }
 
-        private void LoadFbxActors(MayaTakeAsset take)
+        public void RefreshTimelineMaterials(bool restoreDefaults = false)
+        {
+            if (visibleTake == null || ActiveTimelineClip == null)
+                return;
+            var overrides = ActiveTimelineClip.materialOverrides;
+            if (!restoreDefaults && (overrides == null || overrides.Length == 0))
+                return;
+            var materials = new Dictionary<string, Material[]>();
+            if (restoreDefaults)
+            {
+                var layout = ActiveTimelineClip.take.layout;
+                foreach (var renderer in layout.GetComponentsInChildren<Renderer>(true))
+                    materials[MayaTakeMaterialOverride.RendererPath(layout.transform, renderer)] = renderer.sharedMaterials;
+            }
+            if (overrides != null)
+            {
+                foreach (var assignment in overrides)
+                    materials[assignment.rendererPath] = assignment.materials;
+            }
+            foreach (var renderer in visibleTake.GetComponentsInChildren<Renderer>(true))
+            {
+                var path = MayaTakeMaterialOverride.RendererPath(visibleTake.transform, renderer);
+                if (materials.TryGetValue(path, out var slots))
+                    renderer.sharedMaterials = slots;
+            }
+        }
+
+        private void LoadFbxActors(MayaTakeAsset take, bool registerCastTargets)
         {
             fbxActors = new (GameObject, AnimationClip)[take.fbxActors.Length];
             for (int index = 0; index < fbxActors.Length; index++)
@@ -257,10 +295,12 @@ namespace MakingOfWinter
                 if (model == null || model.parent == visibleTake.transform || source.clip == null)
                     throw new InvalidDataException($"An FBX actor or clip is missing from {take.name}: {source.path}");
                 fbxActors[index] = (model.gameObject, source.clip);
-                if (editableCast == null)
+                if (editableCast == null || !registerCastTargets)
+                    continue;
+                var root = model.parent;
+                if (castTargets.Exists(target => target.node == root))
                     continue;
                 var control = source.isAdorabeezle ? editableCast.adorabeezle : editableCast.vanellope;
-                var root = model.parent;
                 castTargets.Add(new CastTarget
                 {
                     node = root, actor = control, position = root.localPosition, rotation = root.localRotation,
@@ -275,6 +315,7 @@ namespace MakingOfWinter
             fileReader = null;
             sampleFile = null;
             playing = null;
+            ActiveTimelineClip = null;
             lastFrame = -1;
             if (visibleTake != null)
             {

@@ -16,6 +16,13 @@ MonoBehaviour:
   sampleFile: Making Of Winter/Making_Of_Winter_22.mwframes
   containsMap: 0
   hiddenMapSurfaces: []
+  fbxActors:
+  - path: Vanellope:Group/Vanellope:Leg
+    clip: {fileID: 1827226128182048838, guid: 17d96139c1b56004a840789f2ba0e8d5, type: 3}
+    isAdorabeezle: 0
+  - path: Adorabeezle:Group/Adorabeezle:Leg
+    clip: {fileID: 1827226128182048838, guid: 0ae02a9e1085f1343b1973e6f7a40c84, type: 3}
+    isAdorabeezle: 1
   firstFrame: 1
   frameCount: 72
   framesPerSecond: 24

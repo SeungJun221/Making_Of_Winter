@@ -16,6 +16,10 @@ MonoBehaviour:
   sampleFile: Making Of Winter/Making_Of_Winter_13_vanellope_running.mwframes
   containsMap: 0
   hiddenMapSurfaces: []
+  fbxActors:
+  - path: Vanellope:Group/Vanellope:Leg
+    clip: {fileID: 1827226128182048838, guid: aa524aac36f220d40ab901679b0119ba, type: 3}
+    isAdorabeezle: 0
   firstFrame: 0
   frameCount: 112
   framesPerSecond: 24

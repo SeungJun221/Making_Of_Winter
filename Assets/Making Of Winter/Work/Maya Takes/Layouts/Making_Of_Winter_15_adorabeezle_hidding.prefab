@@ -328,6 +328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 5
+  excludeFromRender: 0
 --- !u!1 &1057820576852477480
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,6 +577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 39
+  excludeFromRender: 0
 --- !u!1 &1554266638404476773
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,6 +747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 24
+  excludeFromRender: 0
 --- !u!1 &1931191301551111315
 GameObject:
   m_ObjectHideFlags: 0
@@ -919,6 +922,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 1
+  excludeFromRender: 0
 --- !u!1 &2551390343404934307
 GameObject:
   m_ObjectHideFlags: 0
@@ -1055,6 +1059,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 32
+  excludeFromRender: 0
 --- !u!1 &2639243524858540480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1197,6 +1202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 2
+  excludeFromRender: 0
 --- !u!1 &2677944212995356197
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,6 +1309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 16
+  excludeFromRender: 0
 --- !u!1 &2769761127997697364
 GameObject:
   m_ObjectHideFlags: 0
@@ -1472,6 +1479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 13
+  excludeFromRender: 0
 --- !u!1 &2938490456283417500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1609,6 +1617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 35
+  excludeFromRender: 0
 --- !u!1 &3071483761560231325
 GameObject:
   m_ObjectHideFlags: 0
@@ -1745,6 +1754,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 37
+  excludeFromRender: 0
 --- !u!1 &3307669483471196033
 GameObject:
   m_ObjectHideFlags: 0
@@ -1851,6 +1861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 17
+  excludeFromRender: 0
 --- !u!1 &3334406246309469939
 GameObject:
   m_ObjectHideFlags: 0
@@ -1956,6 +1967,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 21
+  excludeFromRender: 0
 --- !u!1 &3488329962105905546
 GameObject:
   m_ObjectHideFlags: 0
@@ -2060,6 +2072,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 3
+  excludeFromRender: 0
 --- !u!1 &3491728393839611219
 GameObject:
   m_ObjectHideFlags: 0
@@ -2229,6 +2242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 9
+  excludeFromRender: 0
 --- !u!1 &3688352705956752086
 GameObject:
   m_ObjectHideFlags: 0
@@ -2434,6 +2448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 0
+  excludeFromRender: 0
 --- !u!1 &4132588522747665946
 GameObject:
   m_ObjectHideFlags: 0
@@ -2538,6 +2553,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 25
+  excludeFromRender: 0
 --- !u!1 &4211427955396341712
 GameObject:
   m_ObjectHideFlags: 0
@@ -2642,6 +2658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 18
+  excludeFromRender: 0
 --- !u!1 &4261978990531341367
 GameObject:
   m_ObjectHideFlags: 0
@@ -2780,6 +2797,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 19
+  excludeFromRender: 0
 --- !u!1 &4344430503495630664
 GameObject:
   m_ObjectHideFlags: 0
@@ -2916,6 +2934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 30
+  excludeFromRender: 0
 --- !u!1 &4576124307657743598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3052,6 +3071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 34
+  excludeFromRender: 0
 --- !u!1 &4805611666026930180
 GameObject:
   m_ObjectHideFlags: 0
@@ -3188,6 +3208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 28
+  excludeFromRender: 0
 --- !u!1 &4839309380348974987
 GameObject:
   m_ObjectHideFlags: 0
@@ -3585,6 +3606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 4
+  excludeFromRender: 0
 --- !u!1 &5618685130251280614
 GameObject:
   m_ObjectHideFlags: 0
@@ -3689,6 +3711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 27
+  excludeFromRender: 0
 --- !u!1 &5986680220311751318
 GameObject:
   m_ObjectHideFlags: 0
@@ -3825,6 +3848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 15
+  excludeFromRender: 0
 --- !u!1 &6294969752839287028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3890,6 +3914,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1228293527128637366}
+  - {fileID: 6172522426043991287}
   m_Father: {fileID: 8768823787817395945}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6431366094625178216
@@ -3996,6 +4021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 29
+  excludeFromRender: 0
 --- !u!1 &6544140921579954795
 GameObject:
   m_ObjectHideFlags: 0
@@ -4166,6 +4192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 38
+  excludeFromRender: 0
 --- !u!1 &6865924811199404034
 GameObject:
   m_ObjectHideFlags: 0
@@ -4302,6 +4329,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 33
+  excludeFromRender: 0
 --- !u!1 &7090029574305945263
 GameObject:
   m_ObjectHideFlags: 0
@@ -4438,6 +4466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 31
+  excludeFromRender: 0
 --- !u!1 &7200013508602713100
 GameObject:
   m_ObjectHideFlags: 0
@@ -4575,6 +4604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 7
+  excludeFromRender: 0
 --- !u!1 &7272055239936362786
 GameObject:
   m_ObjectHideFlags: 0
@@ -4744,6 +4774,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 22
+  excludeFromRender: 0
 --- !u!1 &7683633716393469823
 GameObject:
   m_ObjectHideFlags: 0
@@ -4848,6 +4879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 11
+  excludeFromRender: 0
 --- !u!1 &7751062867783369113
 GameObject:
   m_ObjectHideFlags: 0
@@ -4952,6 +4984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 36
+  excludeFromRender: 0
 --- !u!1 &7816307381593694105
 GameObject:
   m_ObjectHideFlags: 0
@@ -5056,6 +5089,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 40
+  excludeFromRender: 0
 --- !u!1 &7850879580408893832
 GameObject:
   m_ObjectHideFlags: 0
@@ -5192,6 +5226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 6
+  excludeFromRender: 0
 --- !u!1 &7935659535093410221
 GameObject:
   m_ObjectHideFlags: 0
@@ -5329,6 +5364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 20
+  excludeFromRender: 0
 --- !u!1 &8081192448050807711
 GameObject:
   m_ObjectHideFlags: 0
@@ -5472,6 +5508,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 23
+  excludeFromRender: 0
 --- !u!1 &8405988979725640732
 GameObject:
   m_ObjectHideFlags: 0
@@ -5608,6 +5645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 8
+  excludeFromRender: 0
 --- !u!1 &8417200612032766188
 GameObject:
   m_ObjectHideFlags: 0
@@ -5744,6 +5782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 26
+  excludeFromRender: 0
 --- !u!1 &8553535289860840166
 GameObject:
   m_ObjectHideFlags: 0
@@ -5848,6 +5887,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 14
+  excludeFromRender: 0
 --- !u!1 &8574390211851233852
 GameObject:
   m_ObjectHideFlags: 0
@@ -6048,6 +6088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 10
+  excludeFromRender: 0
 --- !u!1 &9051665914876996019
 GameObject:
   m_ObjectHideFlags: 0
@@ -6184,3 +6225,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 12
+  excludeFromRender: 0
+--- !u!1001 &5918729418288751388
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6190758737256555711}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+      propertyPath: m_Name
+      value: Adorabeezle:Leg
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+--- !u!4 &6172522426043991287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+  m_PrefabInstance: {fileID: 5918729418288751388}
+  m_PrefabAsset: {fileID: 0}

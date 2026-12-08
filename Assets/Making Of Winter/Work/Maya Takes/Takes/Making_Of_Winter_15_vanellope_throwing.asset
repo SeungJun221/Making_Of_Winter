@@ -15,6 +15,11 @@ MonoBehaviour:
   layout: {fileID: 7033518431472345049, guid: d0d6b1f9d127e6549aea49a18b7bb02b, type: 3}
   sampleFile: Making Of Winter/Making_Of_Winter_15_vanellope_throwing.mwframes
   containsMap: 0
+  hiddenMapSurfaces: []
+  fbxActors:
+  - path: Vanellope:Group/Vanellope:Leg
+    clip: {fileID: 1827226128182048838, guid: 20ab3d251856a4643aa5a882c4a1d9f5, type: 3}
+    isAdorabeezle: 0
   firstFrame: 1
   frameCount: 75
   framesPerSecond: 24
