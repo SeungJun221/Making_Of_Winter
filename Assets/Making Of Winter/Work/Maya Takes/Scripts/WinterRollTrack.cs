@@ -18,6 +18,8 @@ namespace MakingOfWinter
         public float[] times;
         [Tooltip("Track centre line on the undisturbed snow surface, local to this object.")]
         public Vector3[] points;
+        [Tooltip("Timeline seconds at which the whole track appears at once, e.g. the start of its cut. Negative grows it behind the ball instead.")]
+        public float appearWholeAt = -1;
         [Min(.1f)] public float width = 1.5f;
         [Tooltip("Depth of the matching ground dent, so the band lies inside it.")]
         [Min(0)] public float dentDepth = .12f;
@@ -80,6 +82,8 @@ namespace MakingOfWinter
             if (mesh == null || sequence == null || times == null || points == null || times.Length < 2)
                 return;
             float now = (float)sequence.time;
+            if (appearWholeAt >= 0)
+                now = now >= appearWholeAt - 1e-4f ? float.PositiveInfinity : float.NegativeInfinity;
             if (now == builtFor)
                 return;
             builtFor = now;

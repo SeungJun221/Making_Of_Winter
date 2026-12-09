@@ -20,6 +20,10 @@ namespace MakingOfWinter
         public bool independentMap;
         public WinterEditableCast editableCast;
         public bool controlsEditorModels;
+        [Tooltip("Rendering layers added to the characters of each take, e.g. so a character-only light reaches them.")]
+        public uint characterRenderingLayers;
+        [Tooltip("Top-level take groups whose name contains one of these are characters.")]
+        public string[] characterGroupKeywords = { "Vanellope", "Adorabeezle" };
 
         private struct Surface
         {
@@ -954,6 +958,22 @@ namespace MakingOfWinter
             }
         }
 
+        private void AddCharacterRenderingLayers(Transform take)
+        {
+            if (characterRenderingLayers == 0 || characterGroupKeywords == null)
+                return;
+            foreach (Transform group in take)
+            {
+                bool character = false;
+                foreach (var keyword in characterGroupKeywords)
+                    character |= !string.IsNullOrEmpty(keyword) && group.name.IndexOf(keyword, System.StringComparison.OrdinalIgnoreCase) >= 0;
+                if (!character)
+                    continue;
+                foreach (var renderer in group.GetComponentsInChildren<Renderer>(true))
+                    renderer.renderingLayerMask |= characterRenderingLayers;
+            }
+        }
+
         private void Open(MayaTakeAsset take)
         {
             Clear();
@@ -962,6 +982,7 @@ namespace MakingOfWinter
                 visibleTake = Instantiate(take.layout, transform, false);
                 visibleTake.name = take.name;
                 visibleTake.hideFlags = HideFlags.DontSave;
+                AddCharacterRenderingLayers(visibleTake.transform);
                 if (fallbackMap != null && !independentMap)
                     fallbackMap.SetActive(!take.containsMap);
                 if (take.fbxActors != null && take.fbxActors.Length > 0)

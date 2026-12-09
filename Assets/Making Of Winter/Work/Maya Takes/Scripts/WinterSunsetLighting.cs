@@ -53,8 +53,46 @@ namespace MakingOfWinter
         public AnimationCurve sunIntensity = new(new Keyframe(0, 1.9f), new Keyframe(1, .3f));
         public AnimationCurve sunElevation = new(new Keyframe(0, 58), new Keyframe(1, 4));
         public float sunAzimuth = 208;
+        [Tooltip("Degrees added to Sun Azimuth over the sunset, so the daylight sun can come from the side and swing round to the sunset direction.")]
+        public AnimationCurve sunAzimuthShift = new(new Keyframe(0, 0), new Keyframe(1, 0));
+        [Tooltip("Sun shadow strength over the sunset.")]
+        public AnimationCurve sunShadowStrength = new(new Keyframe(0, 1), new Keyframe(1, 1));
         public Gradient fillColor;
         public AnimationCurve fillIntensity = new(new Keyframe(0, .6f), new Keyframe(1, .12f));
+        [Tooltip("Soft, shadowless light from the camera side that only reaches the characters, so faces are not lost in the sun's shadow.")]
+        public Light faceFill;
+        public Gradient faceFillColor;
+        public AnimationCurve faceFillIntensity = new(new Keyframe(0, 0), new Keyframe(1, 0));
+
+        [Header("Lamps")]
+        [Tooltip("Emissive material of the lamp heads; its emission is scaled over the sunset so lamps come on at dusk.")]
+        public Material lampMaterial;
+        [ColorUsage(false, true)] public Color lampEmission = new(4f, 2.6f, 1.3f);
+        public AnimationCurve lampEmissionScale = new(new Keyframe(0, .35f), new Keyframe(1, 1));
+        [Tooltip("Emissive material of the cabin windows; its emission is scaled over the sunset.")]
+        public Material windowMaterial;
+        [ColorUsage(false, true)] public Color windowEmission = new(2.2f, 1.5f, .8f);
+        public AnimationCurve windowEmissionScale = new(new Keyframe(0, 1), new Keyframe(1, 1));
+        [Tooltip("Lights under the lamp heads that pool warm light on the snow.")]
+        public Light[] lampLights;
+        public AnimationCurve lampLightIntensity = new(new Keyframe(0, 0), new Keyframe(1, 3));
+        [Tooltip("Additive halo around the lamp heads; its colour is scaled over the sunset.")]
+        public Material lampHalo;
+        [ColorUsage(false, true)] public Color lampHaloColor = new(1f, .62f, .3f);
+        public AnimationCurve lampHaloScale = new(new Keyframe(0, 0), new Keyframe(1, 1));
+
+        [Header("Decorations (tree, garland)")]
+        [Tooltip("Twinkling bulbs made brighter over the sunset.")]
+        public TwinkleLights[] decorTwinkles;
+        public AnimationCurve decorBrightness = new(new Keyframe(0, 1), new Keyframe(1, 1));
+        [Tooltip("Soft halo material around the decorations.")]
+        public Material decorHalo;
+        [ColorUsage(false, true)] public Color decorHaloColor = new(.6f, .4f, .2f);
+        [Tooltip("Warm lights that set the mood around the decorations.")]
+        public Light[] decorLights;
+        public float[] decorLightIntensities;
+        [Tooltip("0 off, 1 full: halos and mood lights over the sunset.")]
+        public AnimationCurve decorNight = new(new Keyframe(0, 0), new Keyframe(1, 1));
 
         [Header("Environment")]
         public Gradient ambientColor;
@@ -79,6 +117,8 @@ namespace MakingOfWinter
         public AnimationCurve whiteBalance = new(new Keyframe(0, -4), new Keyframe(1, 28));
         [Tooltip("White balance tint over the sunset; positive leans magenta, so the warmth reads red rather than yellow.")]
         public AnimationCurve whiteBalanceTint = new(new Keyframe(0, 0), new Keyframe(1, 0));
+        [Tooltip("Bloom over the sunset, so sunlit snow glows in daylight. Only used if the grade has a Bloom override.")]
+        public AnimationCurve bloomIntensity = new(new Keyframe(0, 0), new Keyframe(1, 0));
 
         [Header("Preview")]
         [Range(0, 1)] public float progress;
@@ -228,12 +268,60 @@ namespace MakingOfWinter
             {
                 sun.color = sunColor.Evaluate(t);
                 sun.intensity = sunIntensity.Evaluate(t);
-                sun.transform.rotation = Quaternion.Euler(sunElevation.Evaluate(t), sunAzimuth, 0);
+                float shift = sunAzimuthShift != null && sunAzimuthShift.length > 0 ? sunAzimuthShift.Evaluate(t) : 0;
+                sun.transform.rotation = Quaternion.Euler(sunElevation.Evaluate(t), sunAzimuth + shift, 0);
+                if (sunShadowStrength != null && sunShadowStrength.length > 0)
+                    sun.shadowStrength = sunShadowStrength.Evaluate(t);
             }
             if (fill != null)
             {
                 fill.color = fillColor.Evaluate(t);
                 fill.intensity = fillIntensity.Evaluate(t);
+            }
+            if (faceFill != null)
+            {
+                if (faceFillColor != null)
+                    faceFill.color = faceFillColor.Evaluate(t);
+                float face = faceFillIntensity != null && faceFillIntensity.length > 0 ? Mathf.Max(0, faceFillIntensity.Evaluate(t)) : 0;
+                faceFill.intensity = face;
+                faceFill.enabled = face > 1e-4f;
+            }
+
+            if (lampMaterial != null && lampEmissionScale != null && lampEmissionScale.length > 0)
+                lampMaterial.SetColor("_EmissionColor", lampEmission * Mathf.Max(0, lampEmissionScale.Evaluate(t)));
+            if (windowMaterial != null && windowEmissionScale != null && windowEmissionScale.length > 0)
+                windowMaterial.SetColor("_EmissionColor", windowEmission * Mathf.Max(0, windowEmissionScale.Evaluate(t)));
+            if (decorTwinkles != null && decorBrightness != null && decorBrightness.length > 0)
+            {
+                float bright = Mathf.Max(0, decorBrightness.Evaluate(t));
+                foreach (var twinkle in decorTwinkles)
+                    if (twinkle != null)
+                    {
+                        twinkle.brightness = bright;
+                        twinkle.Refresh();
+                    }
+            }
+            float night = decorNight != null && decorNight.length > 0 ? Mathf.Max(0, decorNight.Evaluate(t)) : 0;
+            if (decorHalo != null)
+                decorHalo.SetColor("_BaseColor", decorHaloColor * night);
+            if (decorLights != null && decorLightIntensities != null)
+                for (int i = 0; i < decorLights.Length && i < decorLightIntensities.Length; i++)
+                    if (decorLights[i] != null)
+                    {
+                        decorLights[i].intensity = decorLightIntensities[i] * night;
+                        decorLights[i].enabled = night > 1e-3f;
+                    }
+            if (lampHalo != null && lampHaloScale != null && lampHaloScale.length > 0)
+                lampHalo.SetColor("_BaseColor", lampHaloColor * Mathf.Max(0, lampHaloScale.Evaluate(t)));
+            if (lampLights != null && lampLightIntensity != null && lampLightIntensity.length > 0)
+            {
+                float lamp = Mathf.Max(0, lampLightIntensity.Evaluate(t));
+                foreach (var light in lampLights)
+                    if (light != null)
+                    {
+                        light.intensity = lamp;
+                        light.enabled = lamp > 1e-3f;
+                    }
             }
 
             RenderSettings.ambientMode = AmbientMode.Flat;
@@ -270,6 +358,11 @@ namespace MakingOfWinter
                     balance.temperature.value = whiteBalance.Evaluate(t);
                     balance.tint.overrideState = true;
                     balance.tint.value = whiteBalanceTint.Evaluate(t);
+                }
+                if (bloomIntensity != null && bloomIntensity.length > 0 && grade.TryGet<Bloom>(out var bloom))
+                {
+                    bloom.intensity.overrideState = true;
+                    bloom.intensity.value = Mathf.Max(0, bloomIntensity.Evaluate(t));
                 }
             }
         }

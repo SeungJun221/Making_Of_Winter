@@ -30,6 +30,8 @@ namespace MakingOfWinter
             public Vector3 headScaleAfter;
             [Tooltip("Hold the head at this size (Maya units, bottom kept in place) instead of the take's own, e.g. so it does not grow. Zero: use the take.")]
             public Vector3 headSize;
+            [Tooltip("The head is a ball being rolled along the ground: turn it by the distance it travels, so it rolls at its real speed instead of sliding.")]
+            public bool headRolls;
         }
 
         public PlayableDirector sequence;
@@ -202,7 +204,8 @@ namespace MakingOfWinter
                     body.forceRenderingOff = true;
                 stillHidden.Add(body);
                 if (body.enabled && body.gameObject.activeInHierarchy)
-                    drawn.Add((body, material != null ? material : body.sharedMaterial, lumpiness, ShapeMatrix(body, scale)));
+                    drawn.Add((body, material != null ? material : body.sharedMaterial, lumpiness,
+                        isHead && entry.headRolls ? RollingMatrix(body) : ShapeMatrix(body, scale)));
             }
         }
 
@@ -240,6 +243,24 @@ namespace MakingOfWinter
                         if (clip.displayName == take)
                             return sequence.time < clip.start;
             return false;
+        }
+
+        // A rolled ball: the take keeps its transform where the roll started and moves only the vertices,
+        // so the bounds' offset from the transform is the distance rolled. Turning by distance / radius makes the
+        // surface stay put where it touches the snow. The size is the width across the roll, which does not wobble.
+        private static Matrix4x4 RollingMatrix(Renderer body)
+        {
+            var local = body.localBounds;
+            var toWorld = body.localToWorldMatrix;
+            var center = toWorld.MultiplyPoint3x4(local.center);
+            var travel = toWorld.MultiplyVector(local.center);
+            travel.y = 0;
+            var axis = travel.sqrMagnitude > 1e-8f ? Vector3.Cross(Vector3.up, travel.normalized) : body.transform.forward;
+            var localAxis = body.transform.InverseTransformDirection(axis).normalized;
+            float across = Mathf.Abs(localAxis.x) * local.size.x + Mathf.Abs(localAxis.y) * local.size.y + Mathf.Abs(localAxis.z) * local.size.z;
+            float diameter = toWorld.MultiplyVector(localAxis).magnitude * across;
+            float angle = diameter > 1e-4f ? travel.magnitude / (diameter * .5f) * Mathf.Rad2Deg : 0;
+            return Matrix4x4.TRS(center, Quaternion.AngleAxis(angle, axis) * body.transform.rotation, Vector3.one * diameter);
         }
 
         private static Matrix4x4 ShapeMatrix(Renderer body, Vector3 scale)

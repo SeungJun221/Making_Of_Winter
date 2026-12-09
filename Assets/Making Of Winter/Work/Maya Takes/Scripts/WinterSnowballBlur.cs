@@ -31,6 +31,10 @@ namespace MakingOfWinter
         public float shutter = 1 / 48f;
         [Range(2, 32)] public int samples = 20;
         [Range(0, 1)] public float sampleOpacity = .16f;
+        [Tooltip("Hide each ball (same index as its flight) only while its flight is drawn, so it shows normally before and after, e.g. while held.")]
+        public bool hideOnlyInFlight;
+        [Tooltip("Stretches each sample along its motion by speed times this many seconds, so a fast ball reads as a streak.")]
+        [Min(0)] public float velocityStretch;
 
         private static readonly List<WinterSnowballBlur> active = new();
         private MaterialPropertyBlock properties;
@@ -62,7 +66,7 @@ namespace MakingOfWinter
             properties ??= new MaterialPropertyBlock();
             if (blurMaterial != null && blurMaterial.HasProperty("_BaseColor"))
                 baseColor = blurMaterial.GetColor("_BaseColor");
-            SetBallsHidden(true);
+            SetBallsHidden(!hideOnlyInFlight);
         }
 
         private void OnDisable()
@@ -94,7 +98,10 @@ namespace MakingOfWinter
             {
                 int first = flightStarts[ball];
                 int last = (ball + 1 < flightStarts.Length ? flightStarts[ball + 1] : times.Length) - 1;
-                if (now < times[first] || now - shutter > times[last])
+                bool inFlight = now >= times[first] && now - shutter <= times[last];
+                if (hideOnlyInFlight && balls != null && ball < balls.Length && balls[ball] != null)
+                    balls[ball].forceRenderingOff = inFlight;
+                if (!inFlight)
                     continue;
                 for (int s = 0; s < samples; s++)
                 {
@@ -102,7 +109,27 @@ namespace MakingOfWinter
                     if (t < times[first] || t > times[last])
                         continue;
                     Sample(first, last, t, out var position, out var rotation, out var scale);
-                    Graphics.DrawMesh(ballMesh, parent * Matrix4x4.TRS(position, rotation, scale), blurMaterial,
+                    var matrix = Matrix4x4.TRS(position, rotation, scale);
+                    if (velocityStretch > 0)
+                    {
+                        Sample(first, last, Mathf.Max(times[first], t - 1 / 120f), out var before, out _, out _);
+                        Sample(first, last, Mathf.Min(times[last], t + 1 / 120f), out var after, out _, out _);
+                        float span = Mathf.Min(times[last], t + 1 / 120f) - Mathf.Max(times[first], t - 1 / 120f);
+                        var velocity = span > 1e-5f ? (after - before) / span : Vector3.zero;
+                        float diameter = Mathf.Max(1e-4f, scale.magnitude / Mathf.Sqrt(3));
+                        if (velocity.sqrMagnitude > 1e-6f)
+                        {
+                            var dir = velocity.normalized;
+                            float extra = velocity.magnitude * velocityStretch / diameter;
+                            // Stretch about the ball's centre along its direction of travel.
+                            var stretch = Matrix4x4.identity;
+                            for (int r = 0; r < 3; r++)
+                                for (int c = 0; c < 3; c++)
+                                    stretch[r, c] += extra * dir[r] * dir[c];
+                            matrix = Matrix4x4.Translate(position) * stretch * Matrix4x4.Translate(-position) * matrix;
+                        }
+                    }
+                    Graphics.DrawMesh(ballMesh, parent * matrix, blurMaterial,
                         gameObject.layer, camera, 0, properties, ShadowCastingMode.Off, false);
                 }
             }
