@@ -260,6 +260,9 @@ namespace MakingOfWinter
                 float seconds = frame / take.framesPerSecond;
                 for (int index = 0; index < fbxActors.Length; index++)
                     SampleActor(index, seconds, take.framesPerSecond);
+            }
+            if (sampleFile == null)
+            {
                 if (!scalpsTrimmed)
                 {
                     scalpsTrimmed = true;
@@ -1009,9 +1012,13 @@ namespace MakingOfWinter
                 AddCharacterRenderingLayers(visibleTake.transform);
                 if (fallbackMap != null && !independentMap)
                     fallbackMap.SetActive(!take.containsMap);
-                if (take.fbxActors != null && take.fbxActors.Length > 0)
+                bool hasFrameCache = !string.IsNullOrEmpty(take.sampleFile);
+                if (take.fbxActors is { Length: > 0 })
+                    LoadFbxActors(take, registerCastTargets: !hasFrameCache);
+                if (!hasFrameCache)
                 {
-                    LoadFbxActors(take);
+                    if (fbxActors == null)
+                        throw new InvalidDataException($"No animation source is assigned to {take.name}");
                     playing = take;
                     return;
                 }
@@ -1061,7 +1068,7 @@ namespace MakingOfWinter
             }
         }
 
-        private void LoadFbxActors(MayaTakeAsset take)
+        private void LoadFbxActors(MayaTakeAsset take, bool registerCastTargets)
         {
             fbxActors = new (GameObject, AnimationClip)[take.fbxActors.Length];
             fbxPaths = new string[take.fbxActors.Length];
@@ -1074,10 +1081,10 @@ namespace MakingOfWinter
                     throw new InvalidDataException($"An FBX actor or clip is missing from {take.name}: {source.path}");
                 fbxActors[index] = (model.gameObject, source.clip);
                 fbxPaths[index] = source.path;
-                if (editableCast == null)
+                var root = model.parent;
+                if (!registerCastTargets || editableCast == null || castTargets.Exists(target => target.node == root))
                     continue;
                 var control = source.isAdorabeezle ? editableCast.adorabeezle : editableCast.vanellope;
-                var root = model.parent;
                 castTargets.Add(new CastTarget
                 {
                     node = root, actor = control, position = root.localPosition, rotation = root.localRotation,

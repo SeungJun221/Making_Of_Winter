@@ -18,6 +18,13 @@ MonoBehaviour:
   hiddenMapSurfaces:
   - index: 24
     vertexCount: 25
+  fbxActors:
+  - path: Vanellope:Group/Vanellope:Leg
+    clip: {fileID: 1827226128182048838, guid: fe118f133379cf54d911470256b1bc6b, type: 3}
+    isAdorabeezle: 0
+  - path: Adorabeezle:Group/Adorabeezle:Leg
+    clip: {fileID: 1827226128182048838, guid: 4b61f34205bde4c449e92df0db32b795, type: 3}
+    isAdorabeezle: 1
   firstFrame: 1
   frameCount: 72
   framesPerSecond: 24

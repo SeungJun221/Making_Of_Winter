@@ -15,6 +15,11 @@ MonoBehaviour:
   layout: {fileID: 3854741156942952271, guid: a809d98552bc0d24a998543fad71c419, type: 3}
   sampleFile: Making Of Winter/Making_Of_Winter_15_adorabeezle_hidding.mwframes
   containsMap: 0
+  hiddenMapSurfaces: []
+  fbxActors:
+  - path: Adorabeezle:Group/Adorabeezle:Leg
+    clip: {fileID: 1827226128182048838, guid: ca2270fb456ee624e9e5c30e2cf3695c, type: 3}
+    isAdorabeezle: 1
   firstFrame: 1
   frameCount: 75
   framesPerSecond: 24

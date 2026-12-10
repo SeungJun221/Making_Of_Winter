@@ -23,6 +23,12 @@ MonoBehaviour:
   - path: Adorabeezle:Group/Adorabeezle FBX
     clip: {fileID: 1827226128182048838, guid: 47d36e1a2abbcd140b68f2a881ede2ec, type: 3}
     isAdorabeezle: 1
+  - path: Vanellope:Group/Vanellope:Leg
+    clip: {fileID: 1827226128182048838, guid: 1c7d7c39b22714b41ab924bced56dd8b, type: 3}
+    isAdorabeezle: 0
+  - path: Adorabeezle:Group/Adorabeezle:Leg
+    clip: {fileID: 1827226128182048838, guid: 5fba04cb571e85e4390b9c2071d5b053, type: 3}
+    isAdorabeezle: 1
   firstFrame: 95
   frameCount: 107
   framesPerSecond: 24
