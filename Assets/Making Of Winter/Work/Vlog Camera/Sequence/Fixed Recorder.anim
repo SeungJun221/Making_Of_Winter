@@ -27,7 +27,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -36,7 +36,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -45,7 +45,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -54,7 +54,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -63,7 +63,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 29.916664
+        time: 28.583332
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -72,7 +72,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 30.041664
+        time: 28.708332
         value: {x: 0, y: 180, z: -21}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -81,7 +81,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 30.166664
+        time: 28.833332
         value: {x: 0, y: 180, z: -11}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -90,7 +90,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 30.333336
+        time: 28.999998
         value: {x: 0, y: 180, z: -14}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -99,43 +99,160 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 47.958332
+        time: 44.333336
         value: {x: 0, y: 180, z: -14}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
-        inWeight: {x: 0, y: 0, z: 0}
-        outWeight: {x: 0, y: 0, z: 0}
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 48.125
-        value: {x: 0, y: 180, z: -8}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
+        time: 44.395836
+        value: {x: 0.2531289, y: 179.875, z: -13.3}
+        inSlope: {x: 4.0499387, y: -3.0000458, z: 0}
+        outSlope: {x: 4.0499387, y: -3.0000458, z: 0}
         tangentMode: 0
         weightedMode: 0
-        inWeight: {x: 0, y: 0, z: 0}
-        outWeight: {x: 0, y: 0, z: 0}
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 48.291668
-        value: {x: 0, y: 180, z: -4}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
+        time: 44.416668
+        value: {x: 0.3, y: 179.81482, z: -13.44998}
+        inSlope: {x: 0, y: -2.666748, z: -10.799688}
+        outSlope: {x: 0, y: -2.666748, z: -10.799688}
         tangentMode: 0
         weightedMode: 0
-        inWeight: {x: 0, y: 0, z: 0}
-        outWeight: {x: 0, y: 0, z: 0}
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 48.458332
+        time: 44.437504
+        value: {x: 0.22186214, y: 179.76852, z: -13.6}
+        inSlope: {x: -6.750206, y: -1.6669413, z: 0}
+        outSlope: {x: -6.750206, y: -1.6669413, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.458336
+        value: {x: 0.050000004, y: 179.75, z: -12.87194}
+        inSlope: {x: -8.999725, y: 0, z: 66.748405}
+        outSlope: {x: -8.999725, y: 0, z: 66.748405}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.500004
+        value: {x: -0.2, y: 179.8926, z: -8.227987}
+        inSlope: {x: 0, y: 5.8668213, z: 143.55312}
+        outSlope: {x: 0, y: 5.8668213, z: 143.55312}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.583336
+        value: {x: 0.45, y: 180.3, z: 2.7844427}
+        inSlope: {x: 0, y: 0, z: 70.348465}
+        outSlope: {x: 0, y: 0, z: 70.348465}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.604168
+        value: {x: 0.32501027, y: 180.26297, z: 3.6}
+        inSlope: {x: -10.799835, y: -3.3333027, z: 4.7999887}
+        outSlope: {x: -10.799835, y: -3.3333027, z: 4.7999887}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.666668
+        value: {x: -0.35, y: 179.92963, z: 3.8718708}
+        inSlope: {x: 0, y: -5.333374, z: 2.5500722}
+        outSlope: {x: 0, y: -5.333374, z: 2.5500722}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.687504
+        value: {x: -0.25623453, y: 179.83704, z: 3.9}
+        inSlope: {x: 8.100247, y: -3.3324177, z: 0}
+        outSlope: {x: 8.100247, y: -3.3324177, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.708336
+        value: {x: -0.049999997, y: 179.8, z: 3.566705}
+        inSlope: {x: 10.79967, y: 0, z: -29.998537}
+        outSlope: {x: 10.79967, y: 0, z: -29.998537}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.750004
+        value: {x: 0.25, y: 179.89075, z: 1.6500001}
+        inSlope: {x: 0, y: 3.7332764, z: -53.999996}
+        outSlope: {x: 0, y: 3.7332764, z: -53.999996}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.812504
+        value: {x: -0.009208411, y: 180.12407, z: -0.6}
+        inSlope: {x: -5.529667, y: 2.3331654, z: 0}
+        outSlope: {x: -5.529667, y: 2.3331654, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.833336
+        value: {x: -0.10840279, y: 180.15, z: -0.47501034}
+        inSlope: {x: -3.6863892, y: 0, z: 10.799835}
+        outSlope: {x: -3.6863892, y: 0, z: 10.799835}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.854168
+        value: {x: -0.15, y: 180.14355, z: -0.20002748}
+        inSlope: {x: 0, y: -0.5905564, z: 14.400221}
+        outSlope: {x: 0, y: -0.5905564, z: 14.400221}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 44.895836
+        value: {x: -0.12026171, y: 180.10254, z: 0.2}
+        inSlope: {x: 1.2594633, y: -1.2657076, z: 0}
+        outSlope: {x: 1.2594633, y: -1.2657076, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 45.000004
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
-        inWeight: {x: 0, y: 0, z: 0}
-        outWeight: {x: 0, y: 0, z: 0}
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 60.708332
+        time: 57.083332
         value: {x: 0, y: 180, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -161,7 +278,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: {x: 0.0352726, y: 0.0552113, z: 0.513704}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -170,7 +287,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: {x: 0.0352726, y: 0.0552113, z: 0.513704}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -179,7 +296,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: {x: 0.0352726, y: 0.0552113, z: 0.513704}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -188,7 +305,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: {x: 0.0352726, y: 0.0552113, z: 0.513704}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -197,7 +314,7 @@ AnimationClip:
         inWeight: {x: 0, y: 0, z: 0}
         outWeight: {x: 0, y: 0, z: 0}
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: {x: 0.0352726, y: 0.0552113, z: 0.513704}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -225,7 +342,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 49
         inSlope: 0
         outSlope: 0
@@ -234,7 +351,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 49
         inSlope: 0
         outSlope: 0
@@ -243,7 +360,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 49
         inSlope: 0
         outSlope: 0
@@ -252,7 +369,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 49
         inSlope: 0
         outSlope: 0
@@ -261,7 +378,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: 49
         inSlope: 0
         outSlope: 0
@@ -321,7 +438,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 60.708332
+    m_StopTime: 57.083332
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -351,7 +468,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 0.0352726
         inSlope: 0
         outSlope: 0
@@ -360,7 +477,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 0.0352726
         inSlope: 0
         outSlope: 0
@@ -369,7 +486,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 0.0352726
         inSlope: 0
         outSlope: 0
@@ -378,7 +495,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 0.0352726
         inSlope: 0
         outSlope: 0
@@ -387,7 +504,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: 0.0352726
         inSlope: 0
         outSlope: 0
@@ -417,7 +534,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 0.0552113
         inSlope: 0
         outSlope: 0
@@ -426,7 +543,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 0.0552113
         inSlope: 0
         outSlope: 0
@@ -435,7 +552,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 0.0552113
         inSlope: 0
         outSlope: 0
@@ -444,7 +561,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 0.0552113
         inSlope: 0
         outSlope: 0
@@ -453,7 +570,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: 0.0552113
         inSlope: 0
         outSlope: 0
@@ -483,7 +600,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 0.513704
         inSlope: 0
         outSlope: 0
@@ -492,7 +609,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 0.513704
         inSlope: 0
         outSlope: 0
@@ -501,7 +618,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 0.513704
         inSlope: 0
         outSlope: 0
@@ -510,7 +627,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 0.513704
         inSlope: 0
         outSlope: 0
@@ -519,7 +636,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: 0.513704
         inSlope: 0
         outSlope: 0
@@ -549,7 +666,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 49
         inSlope: 0
         outSlope: 0
@@ -558,7 +675,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 49
         inSlope: 0
         outSlope: 0
@@ -567,7 +684,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 49
         inSlope: 0
         outSlope: 0
@@ -576,7 +693,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 49
         inSlope: 0
         outSlope: 0
@@ -585,7 +702,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 59.291668
+        time: 55.666668
         value: 49
         inSlope: 0
         outSlope: 0
@@ -615,7 +732,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 0
         inSlope: 0
         outSlope: 0
@@ -624,7 +741,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 0
         inSlope: 0
         outSlope: 0
@@ -633,7 +750,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 0
         inSlope: 0
         outSlope: 0
@@ -642,7 +759,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -651,7 +768,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 29.916664
+        time: 28.583332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -660,7 +777,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.041664
+        time: 28.708332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -669,7 +786,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.166664
+        time: 28.833332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -678,7 +795,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.333336
+        time: 28.999998
         value: 0
         inSlope: 0
         outSlope: 0
@@ -687,43 +804,79 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 47.958332
+        time: 44.333336
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.125
+        time: 44.416668
+        value: 0.3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.500004
+        value: -0.2
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.583336
+        value: 0.45
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.666668
+        value: -0.35
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.750004
+        value: 0.25
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.854168
+        value: -0.15
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 45.000004
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.291668
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 1
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 48.458332
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 1
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 60.708332
+        time: 57.083332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -753,7 +906,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 180
         inSlope: 0
         outSlope: 0
@@ -762,7 +915,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 180
         inSlope: 0
         outSlope: 0
@@ -771,7 +924,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 180
         inSlope: 0
         outSlope: 0
@@ -780,7 +933,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 180
         inSlope: 0
         outSlope: 0
@@ -789,7 +942,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 29.916664
+        time: 28.583332
         value: 180
         inSlope: 0
         outSlope: 0
@@ -798,7 +951,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.041664
+        time: 28.708332
         value: 180
         inSlope: 0
         outSlope: 0
@@ -807,7 +960,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.166664
+        time: 28.833332
         value: 180
         inSlope: 0
         outSlope: 0
@@ -816,7 +969,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.333336
+        time: 28.999998
         value: 180
         inSlope: 0
         outSlope: 0
@@ -825,43 +978,61 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 47.958332
+        time: 44.333336
         value: 180
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.125
+        time: 44.458336
+        value: 179.75
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.583336
+        value: 180.3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.708336
+        value: 179.8
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.833336
+        value: 180.15
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 45.000004
         value: 180
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.291668
-        value: 180
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 1
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 48.458332
-        value: 180
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 1
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 60.708332
+        time: 57.083332
         value: 180
         inSlope: 0
         outSlope: 0
@@ -891,7 +1062,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 16.415966
+        time: 15.6243
         value: 0
         inSlope: 0
         outSlope: 0
@@ -900,7 +1071,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 19.040966
+        time: 18.249298
         value: 0
         inSlope: 0
         outSlope: 0
@@ -909,7 +1080,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.37445
+        time: 26.582783
         value: 0
         inSlope: 0
         outSlope: 0
@@ -918,7 +1089,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 27.375
+        time: 26.583332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -927,7 +1098,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 29.916666
+        time: 28.583332
         value: 0
         inSlope: 0
         outSlope: 0
@@ -936,7 +1107,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.041666
+        time: 28.708332
         value: -21
         inSlope: 0
         outSlope: 0
@@ -945,7 +1116,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.166666
+        time: 28.833332
         value: -11
         inSlope: 0
         outSlope: 0
@@ -954,7 +1125,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 30.333334
+        time: 28.999998
         value: -14
         inSlope: 0
         outSlope: 0
@@ -963,43 +1134,79 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 47.958332
+        time: 44.333336
         value: -14
         inSlope: 0
         outSlope: 0
-        tangentMode: 0
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.125
-        value: -8
+        time: 44.395836
+        value: -13.3
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.291668
-        value: -4
+        time: 44.437504
+        value: -13.6
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 48.458332
+        time: 44.604168
+        value: 3.6
+        inSlope: 4.7999887
+        outSlope: 4.7999887
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.687504
+        value: 3.9
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.812504
+        value: -0.6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 44.895836
+        value: 0.2
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 137
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 45.000004
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 137
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
-        time: 60.708332
+        time: 57.083332
         value: 0
         inSlope: 0
         outSlope: 0

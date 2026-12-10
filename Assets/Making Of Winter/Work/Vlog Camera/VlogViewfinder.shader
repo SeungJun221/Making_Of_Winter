@@ -5,6 +5,10 @@ Shader "Making Of Winter/Vlog Viewfinder"
         [Toggle] _Blackout ("REC over black", Float) = 0
         _CameraOffset ("Local camera offset", Float) = 0.2
         [HideInInspector] _DirectOverlay ("Direct screen overlay", Float) = 0
+        _BlinkPeriod ("REC dot blink period (seconds, 0 = steady)", Float) = 1
+        _BlinkOn ("REC dot on fraction", Range(0.1, 0.95)) = 0.6
+        _RecScale ("REC dot and lettering size", Range(0.5, 3)) = 1
+        _RecGap ("Extra space between REC dot and lettering", Range(0, 20)) = 0
     }
 
     SubShader
@@ -27,6 +31,10 @@ Shader "Making Of Winter/Vlog Viewfinder"
                 float _Blackout;
                 float _CameraOffset;
                 float _DirectOverlay;
+                float _BlinkPeriod;
+                float _BlinkOn;
+                float _RecScale;
+                float _RecGap;
             CBUFFER_END
 
             struct Attributes
@@ -95,11 +103,22 @@ Shader "Making Of Winter/Vlog Viewfinder"
                 float mask = max(Stroke(corner, float2(0, 0), float2(24, 0), 1.15),
                     Stroke(corner, float2(0, 0), float2(0, 24), 1.15)) * 0.58 * (1.0 - _Blackout);
 
-                float dotDistance = length(p - float2(56.0, 71.0));
+                // REC indicator (red dot + lettering) is scaled around its top-left corner, so it grows away from the frame corner.
+                float2 recAnchor = float2(48.0, 62.0);
+                float2 rp = recAnchor + (p - recAnchor) / max(_RecScale, 0.01);
+
+                float dotDistance = length(rp - float2(56.0, 71.0));
                 float signal = 1.0 - smoothstep(5.4, 7.2, dotDistance);
-                float lettering = RecText(p - float2(72.0, 63.5));
+                // The red dot blinks like a camera that is recording; a short fade keeps it from popping.
+                if (_BlinkPeriod > 0.0)
+                {
+                    float phase = frac(_Time.y / _BlinkPeriod);
+                    float fade = 0.06 / max(_BlinkPeriod, 0.06);
+                    signal *= smoothstep(0.0, fade, phase) * (1.0 - smoothstep(_BlinkOn, _BlinkOn + fade, phase));
+                }
+                float lettering = RecText(rp - float2(72.0 + _RecGap, 63.5));
                 float ink = max(max(mask, lettering * 0.95), signal);
-                float shade = 0.38 * RecText(p - float2(73.0, 65.0));
+                float shade = 0.38 * RecText(rp - float2(73.0 + _RecGap, 65.0));
                 float3 foreground = lerp(float3(0.94, 0.97, 1.0), float3(1.0, 0.025, 0.046), signal);
                 if (_Blackout > 1.5)
                     return half4(0, 0, 0, 1);

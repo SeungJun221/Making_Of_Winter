@@ -10,7 +10,8 @@ namespace MakingOfWinter
         public struct Indentation
         {
             public float start;
-            [Min(.05f)] public float growthTime;
+            [Tooltip("Seconds the dent takes to form. 0 makes it appear whole at Start, e.g. on a cut.")]
+            [Min(0)] public float growthTime;
             public Vector2 center;
             public Vector2 radii;
             [Min(0)] public float depth;
@@ -25,6 +26,34 @@ namespace MakingOfWinter
         private Vector3[] flat;
         private Vector3[] snow;
         private float[] growth;
+        // For each indentation, the only vertices it can reach, so many small marks stay cheap.
+        private int[][] reach;
+
+        private void OnValidate()
+        {
+            reach = null;
+            growth = null;
+        }
+
+        private void FindReach()
+        {
+            reach = new int[indentations.Length][];
+            var near = new System.Collections.Generic.List<int>();
+            for (int index = 0; index < indentations.Length; index++)
+            {
+                var entry = indentations[index];
+                // Outside sqrt(1.8) radii the shape adds nothing, at any growth.
+                float rx = Mathf.Max(.01f, entry.radii.x) * 1.35f, rz = Mathf.Max(.01f, entry.radii.y) * 1.35f;
+                near.Clear();
+                for (int vertex = 0; vertex < flat.Length; vertex++)
+                {
+                    var point = flat[vertex];
+                    if (Mathf.Abs(point.x - entry.center.x) <= rx && Mathf.Abs(point.z - entry.center.y) <= rz)
+                        near.Add(vertex);
+                }
+                reach[index] = near.ToArray();
+            }
+        }
 
         private void OnEnable()
         {
@@ -46,7 +75,9 @@ namespace MakingOfWinter
             for (int index = 0; index < indentations.Length; index++)
             {
                 var entry = indentations[index];
-                float next = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(entry.start, entry.start + entry.growthTime, seconds));
+                float next = entry.growthTime <= 0
+                    ? (seconds >= entry.start - 1e-4f ? 1 : 0)
+                    : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(entry.start, entry.start + entry.growthTime, seconds));
                 changed |= !Mathf.Approximately(next, growth[index]);
                 hasDepressions |= next >= .001f;
                 growth[index] = next;
@@ -76,6 +107,8 @@ namespace MakingOfWinter
             if (surface.sharedMesh != shaped)
                 surface.sharedMesh = shaped;
 
+            if (reach == null || reach.Length != indentations.Length)
+                FindReach();
             Array.Copy(flat, snow, flat.Length);
             for (int index = 0; index < indentations.Length; index++)
             {
@@ -84,7 +117,7 @@ namespace MakingOfWinter
                     continue;
                 var entry = indentations[index];
                 float width = Mathf.Lerp(.34f, 1, Mathf.Sqrt(amount));
-                for (int vertex = 0; vertex < flat.Length; vertex++)
+                foreach (int vertex in reach[index])
                 {
                     var point = flat[vertex];
                     float u = (point.x - entry.center.x) / Mathf.Max(.01f, entry.radii.x * width);
@@ -116,6 +149,7 @@ namespace MakingOfWinter
                 DestroyImmediate(shaped);
             shaped = null;
             growth = null;
+            reach = null;
         }
 
 #if UNITY_EDITOR
