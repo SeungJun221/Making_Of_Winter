@@ -37,9 +37,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Blend: 0
+    - _Blend: 0.011737356
     - _Contrast: 1.0442775
-    - _Exposure: 1
+    - _Exposure: 0.99941313
     - _HorizonHeight: 0.25
     - _Rotation: 0
     - _Saturation: 1.110694

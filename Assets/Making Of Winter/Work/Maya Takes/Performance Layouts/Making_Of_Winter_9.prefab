@@ -3609,7 +3609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 59
-  excludeFromRender: 0
+  excludeFromRender: 1
 --- !u!1 &3635705430670268577
 GameObject:
   m_ObjectHideFlags: 0
@@ -4202,7 +4202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 58
-  excludeFromRender: 0
+  excludeFromRender: 1
 --- !u!1 &3936132865613321910
 GameObject:
   m_ObjectHideFlags: 0
@@ -7042,7 +7042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakingOfWinter.MayaSampleSurface
   index: 60
-  excludeFromRender: 0
+  excludeFromRender: 1
 --- !u!1 &6143969203122269247
 GameObject:
   m_ObjectHideFlags: 0
