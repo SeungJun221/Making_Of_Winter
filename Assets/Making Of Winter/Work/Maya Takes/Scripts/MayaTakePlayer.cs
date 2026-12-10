@@ -154,6 +154,9 @@ namespace MakingOfWinter
         // How far each scalp is sunk into the head (a fraction of its size), so hair that brushes it in motion stays in front.
         public static float ScalpSinkOfSize = .01f;
         private float[] scalpSink;
+        // How far each eyeball (iris and eye white) is sunk into the head (a fraction of its size), so the eye white
+        // stays behind the eyelid where the lid's skin dips onto the eyeball (Vanellope's left eye in take 21, ~frame 1194-1198).
+        public static float EyeSinkOfSize = .006f;
         private readonly List<Mesh> trimmedMeshes = new();
         private readonly Dictionary<string, (Transform transform, Vector3 position, Quaternion rotation)> placed = new();
         private readonly List<CastTarget> castTargets = new();
@@ -261,6 +264,7 @@ namespace MakingOfWinter
                 {
                     scalpsTrimmed = true;
                     TrimBareFbxScalps();
+                    SinkFbxEyes();
                 }
                 lastFrame = frame;
                 return;
@@ -606,6 +610,26 @@ namespace MakingOfWinter
             finally
             {
                 Object.DestroyImmediate(baked);
+            }
+        }
+
+        /// <summary>Sinks the eyeballs of FBX takes a little into the head, so the eye white never pokes out through the eyelid.</summary>
+        private void SinkFbxEyes()
+        {
+            if (EyeSinkOfSize <= 0)
+                return;
+            foreach (var eye in visibleTake.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (eye.sharedMesh == null || !eye.name.EndsWith("_iris", System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+                var sunk = Object.Instantiate(eye.sharedMesh);
+                sunk.name = eye.sharedMesh.name + " (sunk)";
+                sunk.hideFlags = HideFlags.DontSave;
+                var restVertices = sunk.vertices;
+                Sink(restVertices, sunk.normals, sunk.bounds.size.magnitude * EyeSinkOfSize);
+                sunk.SetVertices(restVertices);
+                trimmedMeshes.Add(sunk);
+                eye.sharedMesh = sunk;
             }
         }
 
