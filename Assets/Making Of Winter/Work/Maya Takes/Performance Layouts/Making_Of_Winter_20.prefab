@@ -9229,7 +9229,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7960861339269222616}
-  m_Mesh: {fileID: 4300000, guid: 74c39f6590616174194e81adb7811326, type: 2}
+  m_Mesh: {fileID: 4300000, guid: a68652d3fe0f6964c8fed44e752e267f, type: 2}
 --- !u!23 &6811380159397988007
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10284,6 +10284,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fe118f133379cf54d911470256b1bc6b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5031145980886501444, guid: fe118f133379cf54d911470256b1bc6b, type: 3}
+      propertyPath: m_DynamicOccludee
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fe118f133379cf54d911470256b1bc6b, type: 3}

@@ -24853,7 +24853,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 9a5d725de6400bc48a535c927396cf37, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 0
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -24924,6 +24924,7 @@ MonoBehaviour:
   blackout: {fileID: 1176063380}
   blackoutSeconds: 2
   endPlaybackWhenFinished: 1
+  openingBlackSeconds: 1
 --- !u!1 &730603614
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Rendering;
 using UnityEngine.Timeline;
 
 namespace MakingOfWinter
@@ -20,18 +21,69 @@ namespace MakingOfWinter
         [Tooltip("타임라인이 끝나면 Play 모드를 끄거나(에디터) 앱을 종료(빌드)")]
         public bool endPlaybackWhenFinished = true;
 
+        [Tooltip("타임라인 재생 전에 검은 화면과 무음을 유지하는 시간(초)")]
+        [Min(0f)] public float openingBlackSeconds;
+
         PlayableDirector director;
+        bool openingStarted;
+        bool opening;
+        bool previousAudioPause;
+        double openingUntil;
         bool ended;
 
         PlayableDirector Director => director != null ? director : director = GetComponent<PlayableDirector>();
 
-        void OnEnable() => ended = false;
+        void OnEnable()
+        {
+            ended = false;
+            openingStarted = false;
+        }
+
+        void OnDisable() => FinishOpening();
+
+        void DrawOpeningBlack(ScriptableRenderContext context, Camera camera)
+        {
+            if (blackout == null || blackout.gameObject != camera.gameObject)
+                return;
+
+            var target = camera.targetTexture != null
+                ? new RenderTargetIdentifier(camera.targetTexture)
+                : new RenderTargetIdentifier(BuiltinRenderTextureType.CameraTarget);
+            var commands = CommandBufferPool.Get("Opening black");
+            commands.SetRenderTarget(target);
+            commands.ClearRenderTarget(false, true, Color.black);
+            context.ExecuteCommandBuffer(commands);
+            CommandBufferPool.Release(commands);
+            context.Submit();
+        }
 
         void Update()
         {
-            if (!Application.isPlaying || !endPlaybackWhenFinished || ended) return;
+            if (!Application.isPlaying) return;
             var d = Director;
             if (d == null || d.playableAsset == null) return;
+
+            if (!openingStarted && openingBlackSeconds > 0f)
+            {
+                openingStarted = true;
+                opening = true;
+                openingUntil = Time.timeAsDouble + openingBlackSeconds;
+                previousAudioPause = AudioListener.pause;
+                AudioListener.pause = true;
+                RenderPipelineManager.endCameraRendering += DrawOpeningBlack;
+                d.Stop();
+                d.time = 0;
+                return;
+            }
+            if (opening)
+            {
+                if (Time.timeAsDouble < openingUntil)
+                    return;
+                FinishOpening();
+                d.Play();
+            }
+
+            if (!endPlaybackWhenFinished || ended) return;
             if (d.state == PlayState.Playing && d.time >= d.duration - 1e-4)
             {
                 ended = true;
@@ -41,6 +93,15 @@ namespace MakingOfWinter
                 Application.Quit();
 #endif
             }
+        }
+
+        void FinishOpening()
+        {
+            if (!opening)
+                return;
+            RenderPipelineManager.endCameraRendering -= DrawOpeningBlack;
+            AudioListener.pause = previousAudioPause;
+            opening = false;
         }
 
 #if UNITY_EDITOR
