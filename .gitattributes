@@ -2,3 +2,4 @@
 *.fbx filter=lfs diff=lfs merge=lfs -text
 "/Assets/Making Of Winter/Work/Motions/*.anim" filter=lfs diff=lfs merge=lfs -text
 "/Assets/Making Of Winter/Work/Restored Faces/Meshes/*.asset" filter=lfs diff=lfs merge=lfs -text
+Assets/Making[[:space:]]Of[[:space:]]Winter/Work/Maya[[:space:]]Takes/Shot[[:space:]]Corrections/Shot[[:space:]]21[[:space:]]Vanellope[[:space:]]fixed[[:space:]]*.asset filter=lfs diff=lfs merge=lfs -text

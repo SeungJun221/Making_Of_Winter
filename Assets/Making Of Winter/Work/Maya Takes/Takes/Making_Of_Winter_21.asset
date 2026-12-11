@@ -29,6 +29,9 @@ MonoBehaviour:
   - path: Adorabeezle:Group/Adorabeezle FBX
     clip: {fileID: 7400000, guid: 3bc48d8111c2f7c42985266a4c75be4b, type: 2}
     isAdorabeezle: 1
+  - path: Vanellope:Group/Vanellope FBX
+    clip: {fileID: 7400000, guid: 624027bd532bf4c4cb1dc4eed54bbddc, type: 2}
+    isAdorabeezle: 0
   firstFrame: 1
   frameCount: 72
   framesPerSecond: 24
